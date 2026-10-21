@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Icons from §3.4: SF Symbols where a close match exists, custom SVG otherwise.
 enum Icon: String, CaseIterable, Sendable {
-    case back, chevron, close, seed, lotus, sounds, decorate, mail, sleep, breathe
+    case back, chevron, close, seed, lotus, sounds, decorate, mail, mailOpen, sleep, breathe
     case rain, fire, forest, ocean, leaves, crickets, wind, purr, snoring
     case play, pause, plus, photo, heart, gear
 
@@ -12,6 +12,7 @@ enum Icon: String, CaseIterable, Sendable {
         case .chevron: "chevron.right"
         case .close: "xmark"
         case .mail: "envelope"
+        case .mailOpen: "envelope.open"
         case .sleep, .crickets: "moon"
         case .breathe, .wind: "wind"
         case .rain: "cloud.rain"

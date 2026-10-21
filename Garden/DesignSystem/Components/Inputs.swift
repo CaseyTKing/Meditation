@@ -69,13 +69,13 @@ struct SoftSlider: View {
                 Circle().fill(tint).frame(width: 20, height: 20).offset(x: x)
             }
             .frame(maxHeight: .infinity)
-            .contentShape(Rectangle())
+            .contentShape(Rectangle().inset(by: -10))
             .gesture(DragGesture(minimumDistance: 0).onChanged { drag in
                 let f = min(max(0, (drag.location.x - 10) / max(1, width - 20)), 1)
                 value = range.lowerBound + Double(f) * (range.upperBound - range.lowerBound)
             })
         }
-        .frame(height: 24)
+        .frame(height: 20)
         .accessibilityElement()
         .accessibilityLabel(label)
         .accessibilityValue("\(Int(value.rounded())) percent")

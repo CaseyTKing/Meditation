@@ -1,0 +1,121 @@
+import SwiftUI
+
+struct GardenView: View {
+    @Environment(AppState.self) private var app
+    @State private var wakeDate: Date?
+    @State private var wakeCount = 0
+
+    var body: some View {
+        let season = app.season
+        VStack(spacing: 16) {
+            header
+            scene(season)
+            if app.hasUnreadLetter {
+                Button { app.path.append(.mailbox) } label: {
+                    ListRow(icon: .mail, iconBg: season.palette.sky, circular: true,
+                            title: "A new letter is waiting", subtitle: "Check the mailbox")
+                }
+                .buttonStyle(.pressable)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+            PrimaryButton(title: "Meditate", icon: .lotus, tint: season.palette.accent) {
+                app.path.append(.picker)
+            }
+            HStack(spacing: 12) {
+                GardenActionButton(icon: .sounds, title: "Sounds") { app.path.append(.sounds(pickerMode: false)) }
+                GardenActionButton(icon: .decorate, title: "Decorate") { app.path.append(.decorate) }
+            }
+        }
+        .screenPadding()
+        .background(Color.cream)
+        .toolbar(.hidden, for: .navigationBar)
+        .sensoryFeedback(.impact(weight: .light), trigger: wakeCount) { _, _ in app.settings.haptics }
+    }
+
+    private var header: some View {
+        HStack(alignment: .center, spacing: 8) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(Greeting.text()).font(.homeTitle).foregroundStyle(Color.ink)
+                    .lineLimit(1).minimumScaleFactor(0.7)
+                    .accessibilityAddTraits(.isHeader)
+                Text(app.season.subtitle).font(.subtitle).foregroundStyle(Color.inkMuted)
+                    .lineLimit(1).minimumScaleFactor(0.8)
+            }
+            .layoutPriority(1)
+            Spacer(minLength: 0)
+            // 32 pt gear (§10) with a 44 pt hit area.
+            Button { app.path.append(.settings) } label: {
+                IconView(icon: .gear, size: 24)
+                    .foregroundStyle(Color.ink)
+                    .frame(width: 32, height: 32)
+                    .contentShape(Rectangle().inset(by: -6))
+            }
+            .buttonStyle(.pressable)
+            .accessibilityLabel("Settings")
+            SeedsBadge(count: app.seedBalance).fixedSize()
+        }
+    }
+
+    private func scene(_ season: Season) -> some View {
+        GardenScene(season: season, decorations: app.decorations, companion: app.companion,
+                    hasUnreadLetter: app.hasUnreadLetter, wakeDate: wakeDate)
+            .frame(maxWidth: .infinity, minHeight: 220, maxHeight: .infinity)
+            .clipShape(RoundedRectangle(cornerRadius: Radius.panel, style: .continuous))
+            .overlay {
+                GeometryReader { proxy in
+                    let t = SVGRenderer.transform(viewBox: GardenLayout.home.viewBox, contentMode: .fill,
+                                                  size: proxy.size)
+                    let pet = GardenLayout.home.companionRect.applying(t)
+                    let mailbox = GardenLayout.home.mailboxRect.applying(t)
+                    Color.clear
+                        .frame(width: pet.width, height: pet.height)
+                        .contentShape(Rectangle())
+                        .position(x: pet.midX, y: pet.midY)
+                        .onTapGesture { wake() }
+                        .accessibilityElement()
+                        .accessibilityLabel("Pet \(app.companion.name)")
+                        .accessibilityAddTraits(.isButton)
+                        .accessibilityAction { wake() }
+                    // The writer's hidden entry: hold the mailbox for 1.5 s.
+                    Color.clear
+                        .frame(width: mailbox.width, height: mailbox.height)
+                        .contentShape(Rectangle())
+                        .position(x: mailbox.midX, y: mailbox.midY)
+                        .onTapGesture { app.path.append(.mailbox) }
+                        .onLongPressGesture(minimumDuration: 1.5) {
+                            if app.isWriter { app.path.append(.sendLetter) }
+                        }
+                        .accessibilityElement()
+                        .accessibilityLabel("Mailbox")
+                        .accessibilityAddTraits(.isButton)
+                        .accessibilityAction { app.path.append(.mailbox) }
+                }
+            }
+    }
+
+    private func wake() {
+        wakeDate = .now
+        wakeCount += 1
+    }
+}
+
+enum Greeting {
+    /// Good morning 5–12, afternoon 12–17, evening 17–22, night 22–5.
+    static func text(at date: Date = .now, calendar: Calendar = .current) -> String {
+        switch calendar.component(.hour, from: date) {
+        case 5..<12: "Good morning"
+        case 12..<17: "Good afternoon"
+        case 17..<22: "Good evening"
+        default: "Good night"
+        }
+    }
+
+    /// The Session picker subtitle.
+    static func need(at date: Date = .now, calendar: Calendar = .current) -> String {
+        switch calendar.component(.hour, from: date) {
+        case 5..<12: "What do you need this morning?"
+        case 12..<17: "What do you need this afternoon?"
+        default: "What do you need tonight?"
+        }
+    }
+}

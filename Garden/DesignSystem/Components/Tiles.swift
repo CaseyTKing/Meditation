@@ -74,7 +74,9 @@ struct DecorItemCard<Art: View>: View {
             VStack(spacing: 4) {
                 art.frame(width: 44, height: 44)
                 Text(name).font(.chip).foregroundStyle(Color.ink).lineLimit(1).minimumScaleFactor(0.8)
-                Text(price).font(FontFamily.nunito(12, .semibold, relativeTo: .caption)).foregroundStyle(Color.inkMuted)
+                if !price.isEmpty {
+                    Text(price).font(FontFamily.nunito(12, .semibold, relativeTo: .caption)).foregroundStyle(Color.inkMuted)
+                }
             }
             .padding(.vertical, 10)
             .padding(.horizontal, 6)

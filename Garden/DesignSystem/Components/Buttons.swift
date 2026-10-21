@@ -137,3 +137,18 @@ struct DashedAddButton: View {
         .buttonStyle(.pressable)
     }
 }
+
+/// A short horizontal shake; animate `shakes` up by 1 to play it once.
+struct ShakeEffect: GeometryEffect {
+    var shakes: CGFloat
+    var amount: CGFloat = 7
+
+    var animatableData: CGFloat {
+        get { shakes }
+        set { shakes = newValue }
+    }
+
+    func effectValue(size: CGSize) -> ProjectionTransform {
+        ProjectionTransform(CGAffineTransform(translationX: amount * sin(shakes * .pi * 4), y: 0))
+    }
+}
