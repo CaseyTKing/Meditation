@@ -10,6 +10,7 @@ struct MixerView: View {
     @State private var loaded = false
     @State private var showAdd = false
     @State private var previewing = false
+    @State private var rowHeight: CGFloat = 80
 
     var body: some View {
         ScreenScroll {
@@ -26,6 +27,7 @@ struct MixerView: View {
                         ForEach($layers, id: \.layer) { $item in
                             MixerRow(icon: item.layer.icon, tint: item.layer == .crickets ? .lavender : item.layer.tile,
                                      title: item.layer.layerTitle, volume: $item.volume)
+                                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { rowHeight = $0 + 10 }
                                 .listRowInsets(EdgeInsets(top: 5, leading: 0, bottom: 5, trailing: 0))
                                 .listRowBackground(Color.clear)
                                 .listRowSeparator(.hidden)
@@ -35,7 +37,7 @@ struct MixerView: View {
                     .listStyle(.plain)
                     .scrollDisabled(true)
                     .scrollContentBackground(.hidden)
-                    .frame(height: CGFloat(layers.count) * 80)
+                    .frame(height: CGFloat(layers.count) * rowHeight)
                     .padding(.vertical, -5)
 
                     if !available.isEmpty {

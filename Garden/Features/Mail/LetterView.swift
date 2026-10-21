@@ -33,6 +33,7 @@ struct LetterView: View {
                         .font(.handwriting)
                         .lineHeight(1.25, fontSize: 27)
                         .foregroundStyle(Color.ink)
+                        .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .textSelection(.enabled)
                     Text(letter.signOff)

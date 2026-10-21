@@ -46,7 +46,7 @@ struct CompanionScreen: View {
                 }
 
                 section("Coat") {
-                    LazyVGrid(columns: columns, spacing: 10) {
+                    EqualColumns(columns: 3, spacing: 10) {
                         ForEach(CoatOption.options(for: draft.species)) { coat in
                             DecorItemCard(name: coat.name, price: "", isSelected: draft.coat == coat.id,
                                           action: { draft.coat = coat.id }) {
@@ -58,7 +58,7 @@ struct CompanionScreen: View {
                 }
 
                 section("Accessories") {
-                    LazyVGrid(columns: columns, spacing: 10) {
+                    EqualColumns(columns: 3, spacing: 10) {
                         ForEach(Accessory.allCases, id: \.self) { acc in
                             DecorItemCard(name: acc == .auto ? "Auto" : acc.title, price: priceText(acc),
                                           isSelected: draft.accessory == acc,

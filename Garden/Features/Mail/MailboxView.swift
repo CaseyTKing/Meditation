@@ -63,6 +63,7 @@ struct MailboxView: View {
             CompanionView(appearance: app.companion, pose: .sleeping).frame(width: 200)
             Text("No letters yet. Something lovely is on its way.")
                 .font(.body16).foregroundStyle(Color.inkMuted).multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 40)

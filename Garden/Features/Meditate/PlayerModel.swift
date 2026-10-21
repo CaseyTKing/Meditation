@@ -74,11 +74,20 @@ final class PlayerModel {
         update()
     }
 
+    /// DEBUG: `-timeScale 60` makes a minute pass in a second (UI tests).
+    private static let timeScale: Double = {
+        #if DEBUG
+        let args = ProcessInfo.processInfo.arguments
+        if let i = args.firstIndex(of: "-timeScale"), i + 1 < args.count, let v = Double(args[i + 1]) { return v }
+        #endif
+        return 1
+    }()
+
     private func tick() {
         let now = Date.now
         defer { lastTick = now }
         guard !isPaused, !isFinished, let last = lastTick else { return }
-        elapsed = min(endsAt, elapsed + now.timeIntervalSince(last))
+        elapsed = min(endsAt, elapsed + now.timeIntervalSince(last) * Self.timeScale)
         update()
     }
 

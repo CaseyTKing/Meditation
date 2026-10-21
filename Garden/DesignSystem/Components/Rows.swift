@@ -13,6 +13,7 @@ struct SeedsBadge: View {
         .padding(.horizontal, 14)
         .background(Color.card, in: Capsule())
         .overlay(Capsule().strokeBorder(Color.line, lineWidth: 1))
+        .fixedSize()
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(count) seeds")
     }
@@ -72,8 +73,10 @@ struct ListRow<Leading: View, Trailing: View>: View {
             leading
             VStack(alignment: .leading, spacing: 1) {
                 Text(title).font(.rowTitle).foregroundStyle(Color.ink)
+                    .fixedSize(horizontal: false, vertical: true)
                 if let subtitle {
                     Text(subtitle).font(.caption14).foregroundStyle(Color.inkMuted)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

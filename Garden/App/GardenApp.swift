@@ -13,6 +13,11 @@ struct GardenApp: App {
     @MainActor
     private static func makeState() -> AppState {
         do {
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-freshInstall") {
+                return AppState(store: try Store(inMemory: true))
+            }
+            #endif
             return AppState(store: try Store())
         } catch {
             // Without storage the app still works for this launch.
@@ -33,6 +38,11 @@ struct GardenApp: App {
             RootView().environment(app)
             #endif
         }
+        #if DEBUG
+        .onChange(of: scenePhase, initial: true) { _, _ in
+            if ProcessInfo.processInfo.arguments.contains("-renderIcon") { AppIconArt.export() }
+        }
+        #endif
         .onChange(of: scenePhase, initial: true) { _, phase in
             guard phase == .active else { return }
             AppDelegate.app = app
@@ -89,6 +99,33 @@ enum DebugScreen {
         case .illustrations(let section): IllustrationGallery(section: section)
         case .app(let state): RootView().environment(state)
         }
+    }
+}
+#endif
+
+#if DEBUG
+/// The app icon: the sleeping companion on a peach circle (§10). `-renderIcon` writes
+/// `AppIcon.png` (1024 px) to Documents so it can be copied into the asset catalog.
+struct AppIconArt: View {
+    var body: some View {
+        ZStack {
+            Color.cream
+            Circle().fill(Color.peach).padding(64)
+            CompanionView(appearance: .defaultCat, pose: .sleeping)
+                .frame(width: 760)
+                .offset(y: 30)
+        }
+        .frame(width: 1024, height: 1024)
+        .environment(\.season, .autumn)
+    }
+
+    @MainActor
+    static func export() {
+        let renderer = ImageRenderer(content: AppIconArt())
+        renderer.scale = 1
+        guard let data = renderer.uiImage?.pngData() else { return }
+        try? data.write(to: URL.documentsDirectory.appending(path: "AppIcon.png"))
+        print("Icon written to \(URL.documentsDirectory.path())")
     }
 }
 #endif

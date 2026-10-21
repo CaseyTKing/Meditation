@@ -38,7 +38,7 @@ struct DecorateView: View {
                     }
                 }
 
-                LazyVGrid(columns: columns, spacing: 10) {
+                EqualColumns(columns: 3, spacing: 10) {
                     ForEach(items) { kind in card(kind) }
                 }
             }

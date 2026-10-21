@@ -21,7 +21,9 @@ struct TextFieldBox: View {
 
     var body: some View {
         let radius: CGFloat = compact ? 16 : 18
-        TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(Color.placeholder))
+        // A one-line vertical field: unlike the single-line style it fits Nunito's descenders.
+        TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(Color.placeholder), axis: .vertical)
+            .lineLimit(1)
             .font(FontFamily.nunito(compact ? 16 : 17, .medium, relativeTo: .body))
             .foregroundStyle(Color.ink)
             .tint(.clay)

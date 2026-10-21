@@ -28,10 +28,10 @@ struct PrimaryButton: View {
                 if let icon { IconView(icon: icon, size: 22) }
                 Text(title).font(.buttonPrimary)
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(isEnabled ? Color.white : .inkMuted)
+            .padding(.horizontal, 16)
             .frame(maxWidth: .infinity, minHeight: 60)
-            .background(tint, in: Capsule())
-            .opacity(isEnabled ? 1 : 0.45)
+            .background(isEnabled ? tint : .sand, in: Capsule())
             .contentShape(Capsule())
         }
         .buttonStyle(.pressable)

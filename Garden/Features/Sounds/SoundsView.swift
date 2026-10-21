@@ -17,7 +17,7 @@ struct SoundsView: View {
                 SegmentedPill(options: [(0, "Presets"), (1, "My mixes")], selection: $tab)
 
                 if tab == 0 {
-                    LazyVGrid(columns: columns, spacing: 12) {
+                    EqualColumns(columns: 2, spacing: 12) {
                         ForEach(SoundLayer.presets) { layer in
                             SoundTile(icon: layer.icon, title: layer.presetTitle, fill: layer.tile,
                                       dark: layer == .crickets, isPlaying: isActive(.preset(layer))) {

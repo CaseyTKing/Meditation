@@ -23,9 +23,12 @@ struct SendLetterView: View {
         ScreenScroll {
             VStack(alignment: .leading, spacing: 18) {
                 ScreenHeader(title: "Write a letter", subtitle: "Only you can see this screen") {
-                    Button("Sent") { app.path.append(.sentLetters) }
-                        .font(.chip).foregroundStyle(Color.clay)
-                        .frame(minWidth: 44, minHeight: 44)
+                    Button { app.path.append(.sentLetters) } label: {
+                        Text("Sent").font(.chip).foregroundStyle(Color.clay)
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .accessibilityLabel("Sent letters")
                 }
 
                 if let error {
@@ -46,7 +49,7 @@ struct SendLetterView: View {
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text("When should it arrive?").font(.sectionTitleSmall).foregroundStyle(Color.ink)
-                    LazyVGrid(columns: columns, spacing: 8) {
+                    EqualColumns(columns: 2, spacing: 8) {
                         ForEach(DeliveryRule.allCases, id: \.self) { r in
                             SelectTile(title: r == .date && rule == .date ? dateTitle : r.title,
                                        isSelected: rule == r, kind: .arrival) {

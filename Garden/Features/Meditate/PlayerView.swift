@@ -29,6 +29,8 @@ struct PlayerView: View {
                         .animation(.easeInOut(duration: 0.4), value: model.phase)
                         .accessibilityAddTraits(.updatesFrequently)
                     Text(Copy.breathesWithYou(app.companion.species)).font(.subtitle).foregroundStyle(Color.nightText)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .frame(maxHeight: .infinity)
@@ -154,7 +156,8 @@ struct PlayerView: View {
             Text("\(model.config.type.title) · \(app.soundName(model.sound))")
                 .font(FontFamily.nunito(15, .bold, relativeTo: .subheadline))
                 .foregroundStyle(Color.nightText)
-                .lineLimit(1)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity)
             Color.clear.frame(width: 44, height: 44)
         }

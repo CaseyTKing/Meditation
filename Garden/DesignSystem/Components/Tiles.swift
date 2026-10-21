@@ -25,15 +25,17 @@ struct SoundTile: View {
                 }
                 Spacer(minLength: 8)
                 Text(title).font(.rowTitle).multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .foregroundStyle(dark ? Color.cream : .ink)
             .padding(16)
-            .frame(maxWidth: .infinity, minHeight: 116, alignment: .leading)
+            .frame(maxWidth: .infinity, minHeight: 116, maxHeight: .infinity, alignment: .leading)
             .background(isPlaying ? Color.peach : fill, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
             .cardBorder(Radius.card, color: isPlaying ? .clay : .clear, width: 2)
             .contentShape(RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
         }
         .buttonStyle(.pressable)
+        .accessibilityLabel(title)
         .accessibilityAddTraits(isPlaying ? .isSelected : [])
         .accessibilityValue(isPlaying ? "Playing" : "")
     }
@@ -73,14 +75,16 @@ struct DecorItemCard<Art: View>: View {
         Button(action: action) {
             VStack(spacing: 4) {
                 art.frame(width: 44, height: 44)
-                Text(name).font(.chip).foregroundStyle(Color.ink).lineLimit(1).minimumScaleFactor(0.8)
+                Text(name).font(.chip).foregroundStyle(Color.ink)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                 if !price.isEmpty {
                     Text(price).font(FontFamily.nunito(12, .semibold, relativeTo: .caption)).foregroundStyle(Color.inkMuted)
                 }
             }
             .padding(.vertical, 10)
             .padding(.horizontal, 6)
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .background(Color.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             .cardBorder(18, color: isSelected ? .clay : .line, width: isSelected ? 2 : 1)
             .opacity(dimmed ? 0.55 : 1)

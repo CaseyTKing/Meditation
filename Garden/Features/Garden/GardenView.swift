@@ -4,42 +4,56 @@ struct GardenView: View {
     @Environment(AppState.self) private var app
     @State private var wakeDate: Date?
     @State private var wakeCount = 0
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
+        Group {
+            if typeSize >= .xxLarge {
+                // Big text: scroll, with the scene at a fixed height.
+                ScrollView { content(sceneHeight: 340).screenPadding() }
+            } else {
+                content(sceneHeight: nil).screenPadding()
+            }
+        }
+        .background(Color.cream)
+        .toolbar(.hidden, for: .navigationBar)
+        .sensoryFeedback(.impact(weight: .light), trigger: wakeCount) { _, _ in app.settings.haptics }
+    }
+
+    private func content(sceneHeight: CGFloat?) -> some View {
         let season = app.season
-        VStack(spacing: 16) {
+        return VStack(spacing: 16) {
             header
-            scene(season)
+            scene(season, height: sceneHeight)
             if app.hasUnreadLetter {
                 Button { app.path.append(.mailbox) } label: {
                     ListRow(icon: .mail, iconBg: season.palette.sky, circular: true,
                             title: "A new letter is waiting", subtitle: "Check the mailbox")
                 }
                 .buttonStyle(.pressable)
+                .fixedSize(horizontal: false, vertical: true)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
             PrimaryButton(title: "Meditate", icon: .lotus, tint: season.palette.accent) {
                 app.path.append(.picker)
             }
+            .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 12) {
                 GardenActionButton(icon: .sounds, title: "Sounds") { app.path.append(.sounds(pickerMode: false)) }
                 GardenActionButton(icon: .decorate, title: "Decorate") { app.path.append(.decorate) }
             }
+            .fixedSize(horizontal: false, vertical: true)
         }
-        .screenPadding()
-        .background(Color.cream)
-        .toolbar(.hidden, for: .navigationBar)
-        .sensoryFeedback(.impact(weight: .light), trigger: wakeCount) { _, _ in app.settings.haptics }
     }
 
     private var header: some View {
         HStack(alignment: .center, spacing: 8) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(Greeting.text()).font(.homeTitle).foregroundStyle(Color.ink)
-                    .lineLimit(1).minimumScaleFactor(0.7)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                 Text(app.season.subtitle).font(.subtitle).foregroundStyle(Color.inkMuted)
-                    .lineLimit(1).minimumScaleFactor(0.8)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .layoutPriority(1)
             Spacer(minLength: 0)
@@ -56,10 +70,10 @@ struct GardenView: View {
         }
     }
 
-    private func scene(_ season: Season) -> some View {
+    private func scene(_ season: Season, height: CGFloat?) -> some View {
         GardenScene(season: season, decorations: app.decorations, companion: app.companion,
                     hasUnreadLetter: app.hasUnreadLetter, wakeDate: wakeDate)
-            .frame(maxWidth: .infinity, minHeight: 220, maxHeight: .infinity)
+            .frame(maxWidth: .infinity, minHeight: height ?? 220, maxHeight: height ?? .infinity)
             .clipShape(RoundedRectangle(cornerRadius: Radius.panel, style: .continuous))
             .overlay {
                 GeometryReader { proxy in
