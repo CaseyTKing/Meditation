@@ -37,7 +37,10 @@ struct SoundsView: View {
             }
             .screenPadding()
         }
-        .onAppear { if pickerMode { playing = nil } }
+        .onDisappear {
+            // Browsing sounds is a preview; it stops when you leave.
+            if playing != nil && app.activeSession == nil { AudioEngine.shared.stop(fade: 1) }
+        }
     }
 
     private func mixRow(_ mix: SoundMix) -> some View {
@@ -69,8 +72,15 @@ struct SoundsView: View {
             app.settings.lastSound = choice
             dismiss()
         } else {
-            // Only one preset plays at a time; tapping the playing one stops it.
-            playing = playing == choice ? nil : choice
+            // Only one sound plays at a time; tapping the playing one stops it.
+            if playing == choice {
+                playing = nil
+                AudioEngine.shared.stop(fade: 1.5)
+            } else {
+                playing = choice
+                AudioEngine.shared.spatialEnabled = app.settings.spatialAudio
+                Task { await AudioEngine.shared.play(choice.layers(mixes: app.mixes), crossfade: 2) }
+            }
         }
     }
 }

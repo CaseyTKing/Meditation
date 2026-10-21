@@ -46,7 +46,7 @@ struct MixerView: View {
                 Spacer(minLength: 0)
 
                 HStack(spacing: 12) {
-                    Button { previewing.toggle() } label: {
+                    Button { togglePreview() } label: {
                         IconView(icon: previewing ? .pause : .play, size: 24)
                             .foregroundStyle(Color.ink)
                             .frame(width: 60, height: 60)
@@ -61,6 +61,16 @@ struct MixerView: View {
             .screenPadding()
         }
         .onAppear(perform: load)
+        .onChange(of: layers) { old, new in
+            guard previewing else { return }
+            // Sliders change the live volume; adding or removing a layer updates the mix.
+            if old.map(\.layer) == new.map(\.layer) {
+                for item in new { AudioEngine.shared.setVolume(item.volume, for: item.layer) }
+            } else {
+                Task { await AudioEngine.shared.play(new, crossfade: 1) }
+            }
+        }
+        .onDisappear { if previewing { AudioEngine.shared.stop(fade: 1) } }
         .sheet(isPresented: $showAdd) { addSheet }
     }
 
@@ -105,6 +115,16 @@ struct MixerView: View {
         } else {
             let pet: SoundLayer = app.companion.species == .cat ? .purr : .snoring
             layers = [.rain, .fire, pet, .wind].map { MixLayer(layer: $0, volume: $0.defaultVolume) }
+        }
+    }
+
+    private func togglePreview() {
+        previewing.toggle()
+        if previewing {
+            AudioEngine.shared.spatialEnabled = app.settings.spatialAudio
+            Task { await AudioEngine.shared.play(layers, crossfade: 1.5) }
+        } else {
+            AudioEngine.shared.stop(fade: 1)
         }
     }
 
