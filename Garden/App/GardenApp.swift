@@ -3,6 +3,10 @@ import SwiftUI
 @main
 struct GardenApp: App {
     @State private var app = GardenApp.makeState()
+    #if DEBUG
+    /// Read once: the scene body re-evaluates, and each read builds fresh sample state.
+    @State private var debugScreen = DebugScreen.requested
+    #endif
 
     @MainActor
     private static func makeState() -> AppState {
@@ -18,7 +22,7 @@ struct GardenApp: App {
     var body: some Scene {
         WindowGroup {
             #if DEBUG
-            if let screen = DebugScreen.requested {
+            if let screen = debugScreen {
                 screen.view
             } else {
                 RootView().environment(app)
