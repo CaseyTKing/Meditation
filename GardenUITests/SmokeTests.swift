@@ -56,6 +56,7 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(app.buttons["Meditate"].waitForExistence(timeout: 5))
     }
 
+    @MainActor
     private func waitUntilHittable(_ element: XCUIElement, timeout: TimeInterval = 5) {
         let end = Date().addingTimeInterval(timeout)
         while !element.isHittable && Date() < end { usleep(100_000) }
@@ -66,6 +67,7 @@ final class SmokeTests: XCTestCase {
         try? app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "/Users/casey/Developer/Garden/shots/\(name).png"))
     }
 
+    @MainActor
     private func element(_ app: XCUIApplication, _ label: String) -> XCUIElement {
         app.descendants(matching: .any)[label].firstMatch
     }

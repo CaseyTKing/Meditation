@@ -34,14 +34,12 @@ final class DecorateUITests: XCTestCase {
         XCTAssertTrue(garden.descendants(matching: .any)["Toadstool"].firstMatch.waitForExistence(timeout: 3))
     }
 
-    private func snap(_ app: XCUIApplication, _ name: String) {
-        try? app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "/Users/casey/Developer/Garden/shots/\(name).png"))
-    }
-
+    @MainActor
     private func card(_ app: XCUIApplication, _ name: String) -> XCUIElement {
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
     }
 
+    @MainActor
     private func seeds(_ app: XCUIApplication, _ n: Int) -> XCUIElement {
         app.descendants(matching: .any)["\(n) seeds"].firstMatch
     }
