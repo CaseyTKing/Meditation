@@ -5,9 +5,13 @@ import Observation
 @MainActor
 @Observable
 final class PlayerModel {
-    enum Event { case started, paused, resumed, phaseChanged, finished, fadeOut }
+    enum Event { case started, paused, resumed, phaseChanged, finished }
 
     let config: SessionConfig
+    /// The sound can change mid-session.
+    var sound: SoundChoice
+    /// Counts from the session start; 0 = off. A shorter timer ends the session early.
+    var sleepTimerMinutes: Int
     private(set) var elapsed: TimeInterval = 0
     private(set) var isPaused = false
     private(set) var isFinished = false
@@ -18,10 +22,11 @@ final class PlayerModel {
     @ObservationIgnored var onEvent: ((Event) -> Void)?
     @ObservationIgnored private var ticker: Task<Void, Never>?
     @ObservationIgnored private var lastTick: Date?
-    @ObservationIgnored private var fadeSent = false
 
-    init(config: SessionConfig) {
+    init(config: SessionConfig, sleepTimerMinutes: Int = 0) {
         self.config = config
+        self.sound = config.sound
+        self.sleepTimerMinutes = sleepTimerMinutes
         update()
     }
 
@@ -30,6 +35,14 @@ final class PlayerModel {
     var progress: Double { min(1, elapsed / duration) }
     /// More than half done counts (§7.2).
     var counts: Bool { elapsed >= duration / 2 }
+
+    private var sleepTimer: TimeInterval? { sleepTimerMinutes > 0 ? TimeInterval(sleepTimerMinutes * 60) : nil }
+
+    /// When the session ends: its full length, or earlier if the sleep timer is shorter.
+    var endsAt: TimeInterval { min(duration, sleepTimer ?? duration) }
+
+    /// When the soundscape stops: the sleep timer if set (even past the session), else the session end.
+    var audioStopsAt: TimeInterval { sleepTimer ?? duration }
 
     func start() {
         guard ticker == nil else { return }
@@ -44,6 +57,7 @@ final class PlayerModel {
     }
 
     func togglePause() {
+        guard !isFinished else { return }
         isPaused.toggle()
         lastTick = .now
         onEvent?(isPaused ? .paused : .resumed)
@@ -56,7 +70,7 @@ final class PlayerModel {
 
     /// Test hook: advance time without the clock.
     func advance(by seconds: TimeInterval) {
-        elapsed = min(duration, elapsed + seconds)
+        elapsed = min(endsAt, elapsed + seconds)
         update()
     }
 
@@ -64,16 +78,12 @@ final class PlayerModel {
         let now = Date.now
         defer { lastTick = now }
         guard !isPaused, !isFinished, let last = lastTick else { return }
-        elapsed = min(duration, elapsed + now.timeIntervalSince(last))
+        elapsed = min(endsAt, elapsed + now.timeIntervalSince(last))
         update()
     }
 
     private func update() {
-        if !fadeSent && remaining <= 10 && duration > 10 {
-            fadeSent = true
-            onEvent?(.fadeOut)
-        }
-        if elapsed >= duration && !isFinished {
+        if elapsed >= endsAt && !isFinished {
             isFinished = true
             stop()
             onEvent?(.finished)

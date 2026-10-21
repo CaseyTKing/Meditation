@@ -71,6 +71,7 @@ final class AppState {
     var settings = UserSettings() {
         didSet {
             if settings.seasonOverride != oldValue.seasonOverride { seasons.override = settings.seasonOverride }
+            if settings.spatialAudio != oldValue.spatialAudio { AudioEngine.shared.spatialEnabled = settings.spatialAudio }
             if settings.reminderOn != oldValue.reminderOn || settings.reminderHour != oldValue.reminderHour
                 || settings.reminderMinute != oldValue.reminderMinute { rescheduleReminder() }
             persistSettings()
