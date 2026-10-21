@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Decorate</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 56px 20px 28px; display: flex; flex-direction: column; gap: 16px; background: #FBF5EE; font-family: Nunito, system-ui, sans-serif; color: #3B2A20">
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px">
+<button type="button" aria-label="Done" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border: none; border-radius: 999px; background: #F1E6DA; color: #3B2A20; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<h1 style="margin: 0; font-family: Fredoka, Nunito, sans-serif; font-weight: 600; font-size: 26px">Decorate</h1>
+</div>
+<span style="display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EADFD2; font-weight: 800; font-size: 15px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B8F4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"></path><path d="M12 13c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 15c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"></path></svg>
+15 seeds
+</span>
+</div>
+
+<div style="height: 300px; flex: none; border-radius: 28px; overflow: hidden; background: #F4D8C2">
+<svg width="100%" height="100%" viewBox="0 0 350 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Garden preview with a lantern being placed beside the sleeping cat">
+<rect x="0" y="0" width="350" height="300" fill="#F4D8C2"></rect>
+<circle cx="290" cy="50" r="22" fill="#F6B98A"></circle>
+<path d="M0 170 Q 95 125 185 155 T 350 140 V300 H0 Z" fill="#D9A47E"></path>
+<path d="M0 210 Q 130 184 350 205 V300 H0 Z" fill="#C98B64"></path>
+<rect x="44" y="96" width="16" height="130" rx="6" fill="#6B4330"></rect>
+<circle cx="22" cy="110" r="28" fill="#B5481F"></circle>
+<circle cx="82" cy="108" r="30" fill="#B5481F"></circle>
+<circle cx="52" cy="86" r="42" fill="#D9622B"></circle>
+<circle cx="60" cy="268" r="12" fill="#E07B39"></circle>
+<rect x="58" y="252" width="4" height="6" rx="2" fill="#B5481F"></rect>
+<svg x="96" y="200" width="150" height="94" viewBox="84 320 180 106">
+<ellipse cx="172" cy="402" rx="80" ry="20" fill="#EBD0B2"></ellipse>
+<path d="M214 392 Q 252 388 240 366 Q 230 354 214 364" fill="none" stroke="#E8A060" stroke-width="12" stroke-linecap="round"></path>
+<ellipse cx="180" cy="376" rx="54" ry="30" fill="#E8A060"></ellipse>
+<polygon points="113,354 117,328 135,346" fill="#E8A060"></polygon>
+<polygon points="139,344 155,326 157,352" fill="#E8A060"></polygon>
+<circle cx="135" cy="368" r="26" fill="#E8A060"></circle>
+<ellipse cx="134" cy="379" rx="12" ry="8" fill="#F8E3CC"></ellipse>
+<path d="M119 366 q5 4 10 0" fill="none" stroke="#3B2A20" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M139 366 q5 4 10 0" fill="none" stroke="#3B2A20" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M112 386 Q 134 400 160 388 L160 396 Q 134 408 112 394 Z" fill="#8C3B2B"></path>
+</svg>
+<rect x="258" y="196" width="56" height="74" rx="16" fill="#FFFFFF" fill-opacity="0.35" stroke="#8C3B2B" stroke-width="2" stroke-dasharray="6 5"></rect>
+<rect x="276" y="214" width="20" height="28" rx="5" fill="#F6B98A" stroke="#6B4330" stroke-width="2"></rect>
+<rect x="281" y="208" width="10" height="6" rx="2" fill="#6B4330"></rect>
+<rect x="284" y="242" width="4" height="18" fill="#6B4330"></rect>
+<circle cx="286" cy="228" r="18" fill="#F6B98A" opacity="0.3"></circle>
+</svg>
+</div>
+
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #6B5446; text-align: center">Drag an item into the garden to place it</p>
+
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button type="button" aria-pressed="true" style="height: 40px; padding: 0 14px; border-radius: 999px; border: none; background: #3B2A20; font-family: Nunito, sans-serif; font-weight: 800; font-size: 14px; color: #FBF5EE; cursor: pointer">All</button>
+<button type="button" aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #EADFD2; background: #FFFFFF; font-family: Nunito, sans-serif; font-weight: 800; font-size: 14px; color: #3B2A20; cursor: pointer">Flowers</button>
+<button type="button" aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #EADFD2; background: #FFFFFF; font-family: Nunito, sans-serif; font-weight: 800; font-size: 14px; color: #3B2A20; cursor: pointer">Lights</button>
+<button type="button" aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #EADFD2; background: #FFFFFF; font-family: Nunito, sans-serif; font-weight: 800; font-size: 14px; color: #3B2A20; cursor: pointer">Seasonal</button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 18px; border: 1px solid #EADFD2; background: #FFFFFF; font-family: Nunito, sans-serif; color: #3B2A20; cursor: pointer">
+<svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="23" y="30" width="2.5" height="14" fill="#6B8F4E"></rect><circle cx="24" cy="22" r="12" fill="#F2C14E"></circle><circle cx="24" cy="22" r="5.5" fill="#6B4330"></circle></svg>
+<span style="font-weight: 800; font-size: 14px">Sunflower</span>
+<span style="font-weight: 600; font-size: 12px; color: #6B5446">3 seeds</span>
+</button>
+<button type="button" aria-pressed="true" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 18px; border: 2px solid #8C3B2B; background: #FFFFFF; font-family: Nunito, sans-serif; color: #3B2A20; cursor: pointer">
+<svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="20" y="8" width="8" height="5" rx="2" fill="#6B4330"></rect><rect x="15" y="13" width="18" height="24" rx="5" fill="#F6B98A" stroke="#6B4330" stroke-width="2"></rect><rect x="22" y="37" width="4" height="7" fill="#6B4330"></rect></svg>
+<span style="font-weight: 800; font-size: 14px">Lantern</span>
+<span style="font-weight: 600; font-size: 12px; color: #6B5446">5 seeds</span>
+</button>
+<button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 18px; border: 1px solid #EADFD2; background: #FFFFFF; font-family: Nunito, sans-serif; color: #3B2A20; cursor: pointer">
+<svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="30" rx="19" ry="9" fill="#8FB8D0"></ellipse><ellipse cx="31" cy="28" rx="5" ry="2.5" fill="#9CC487"></ellipse><ellipse cx="17" cy="32" rx="3.5" ry="1.8" fill="#9CC487"></ellipse></svg>
+<span style="font-weight: 800; font-size: 14px">Little pond</span>
+<span style="font-weight: 600; font-size: 12px; color: #6B5446">12 seeds</span>
+</button>
+<button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 18px; border: 1px solid #EADFD2; background: #FFFFFF; font-family: Nunito, sans-serif; color: #3B2A20; cursor: pointer">
+<svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="22" y="12" width="4" height="7" rx="2" fill="#6B8F4E"></rect><ellipse cx="24" cy="29" rx="15" ry="12" fill="#E07B39"></ellipse><path d="M24 18v22" stroke="#C2612A" stroke-width="2"></path></svg>
+<span style="font-weight: 800; font-size: 14px">Pumpkin</span>
+<span style="font-weight: 600; font-size: 12px; color: #6B5446">4 seeds</span>
+</button>
+<button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 18px; border: 1px solid #EADFD2; background: #FFFFFF; font-family: Nunito, sans-serif; color: #3B2A20; cursor: pointer">
+<svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="19" y="25" width="10" height="15" rx="3" fill="#F8E3CC"></rect><path d="M8 27 Q24 4 40 27 Z" fill="#C2574A"></path><circle cx="18" cy="19" r="2.5" fill="#FFFFFF"></circle><circle cx="28" cy="16" r="2" fill="#FFFFFF"></circle><circle cx="32" cy="23" r="2" fill="#FFFFFF"></circle></svg>
+<span style="font-weight: 800; font-size: 14px">Toadstool</span>
+<span style="font-weight: 600; font-size: 12px; color: #6B5446">2 seeds</span>
+</button>
+<button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 18px; border: 1px solid #EADFD2; background: #FFFFFF; font-family: Nunito, sans-serif; color: #3B2A20; cursor: pointer">
+<svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="18" width="34" height="5" rx="2" fill="#8C5A3C"></rect><rect x="7" y="27" width="34" height="5" rx="2" fill="#8C5A3C"></rect><rect x="11" y="32" width="3" height="9" fill="#6B4330"></rect><rect x="34" y="32" width="3" height="9" fill="#6B4330"></rect></svg>
+<span style="font-weight: 800; font-size: 14px">Bench</span>
+<span style="font-weight: 600; font-size: 12px; color: #6B5446">8 seeds</span>
+</button>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

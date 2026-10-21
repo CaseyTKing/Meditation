@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Player</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 56px 20px 36px; display: flex; flex-direction: column; align-items: center; gap: 24px; background: #2E2420; font-family: Nunito, system-ui, sans-serif; color: #FBF5EE">
+
+<div style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<button type="button" aria-label="End session" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border: none; border-radius: 999px; background: #43352F; color: #FBF5EE; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
+<span style="font-weight: 700; font-size: 15px; color: #CDBBA9">Calm · Crackling fire</span>
+<span style="width: 44px"></span>
+</div>
+
+<div style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px">
+<svg width="310" height="310" viewBox="0 0 310 310" role="img" aria-label="A breathing circle that grows and shrinks, with the cat asleep inside">
+<circle cx="155" cy="155" r="152" fill="#F4D8C2" opacity="0.07"></circle>
+<circle cx="155" cy="155" r="128" fill="#F4D8C2" opacity="0.13"></circle>
+<circle cx="155" cy="155" r="102" fill="#F4D8C2"></circle>
+<svg x="75" y="100" width="160" height="112" viewBox="84 300 180 126">
+<ellipse cx="172" cy="402" rx="80" ry="20" fill="#EBD0B2"></ellipse>
+<path d="M214 392 Q 252 388 240 366 Q 230 354 214 364" fill="none" stroke="#E8A060" stroke-width="12" stroke-linecap="round"></path>
+<ellipse cx="180" cy="376" rx="54" ry="30" fill="#E8A060"></ellipse>
+<path d="M172 350 q6 10 0 20" fill="none" stroke="#C97C3E" stroke-width="5" stroke-linecap="round"></path>
+<path d="M192 349 q6 10 0 20" fill="none" stroke="#C97C3E" stroke-width="5" stroke-linecap="round"></path>
+<path d="M211 355 q5 8 0 16" fill="none" stroke="#C97C3E" stroke-width="5" stroke-linecap="round"></path>
+<polygon points="113,354 117,328 135,346" fill="#E8A060"></polygon>
+<polygon points="139,344 155,326 157,352" fill="#E8A060"></polygon>
+<polygon points="118,348 120,336 129,345" fill="#F3C9A0"></polygon>
+<polygon points="144,343 152,334 153,348" fill="#F3C9A0"></polygon>
+<circle cx="135" cy="368" r="26" fill="#E8A060"></circle>
+<ellipse cx="134" cy="379" rx="12" ry="8" fill="#F8E3CC"></ellipse>
+<path d="M119 366 q5 4 10 0" fill="none" stroke="#3B2A20" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M139 366 q5 4 10 0" fill="none" stroke="#3B2A20" stroke-width="2.2" stroke-linecap="round"></path>
+<polygon points="131,374 137,374 134,378" fill="#C2574A"></polygon>
+<path d="M112 386 Q 134 400 160 388 L160 396 Q 134 408 112 394 Z" fill="#8C3B2B"></path>
+<rect x="148" y="392" width="10" height="20" rx="3" fill="#8C3B2B"></rect>
+<ellipse cx="160" cy="402" rx="12" ry="7" fill="#F8E3CC"></ellipse>
+<ellipse cx="184" cy="404" rx="12" ry="7" fill="#F8E3CC"></ellipse>
+</svg>
+</svg>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<p style="margin: 0; font-family: Fredoka, Nunito, sans-serif; font-weight: 600; font-size: 30px">Breathe in…</p>
+<p style="margin: 0; font-size: 15px; font-weight: 500; color: #CDBBA9">The cat breathes with you</p>
+</div>
+</div>
+
+<div style="width: 100%; display: flex; flex-direction: column; gap: 8px">
+<div style="height: 6px; border-radius: 999px; background: #4A3A33; overflow: hidden"><div style="width: 23%; height: 100%; border-radius: 999px; background: #F6B98A"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #CDBBA9"><span>2:18</span><span>7:42 left</span></div>
+</div>
+
+<div style="display: flex; align-items: center; justify-content: center; gap: 28px">
+<button type="button" aria-label="Change sound" style="width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 999px; background: #43352F; color: #FBF5EE; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h2"></path><path d="M7 8v8"></path><path d="M11 5v14"></path><path d="M15 9v6"></path><path d="M19 11v2"></path></svg></button>
+<button type="button" aria-label="Pause" style="width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 999px; background: #F4D8C2; color: #2E2420; cursor: pointer"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"></rect><rect x="14" y="5" width="4" height="14" rx="1.5"></rect></svg></button>
+<button type="button" aria-label="Sleep timer" style="width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 999px; background: #43352F; color: #FBF5EE; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"></path></svg></button>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

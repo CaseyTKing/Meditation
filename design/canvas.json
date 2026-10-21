@@ -1,0 +1,17 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-10-19T21:50:00Z"},"title":"Meditation App Screens","launch":{"view":"canvas"},"pages":[],"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":390,"h":844,"title":"Garden · Autumn","radius":40},
+"GardenWinter.dc.html":{"x":470,"y":0,"w":390,"h":844,"title":"Garden · Winter","radius":40},
+"GardenSpring.dc.html":{"x":940,"y":0,"w":390,"h":844,"title":"Garden · Spring","radius":40},
+"GardenSummer.dc.html":{"x":1410,"y":0,"w":390,"h":844,"title":"Garden · Summer","radius":40},
+"Welcome.dc.html":{"x":0,"y":964,"w":390,"h":844,"title":"Welcome","radius":40},
+"SessionPicker.dc.html":{"x":470,"y":964,"w":390,"h":844,"title":"Session picker","radius":40},
+"Player.dc.html":{"x":940,"y":964,"w":390,"h":844,"title":"Player","radius":40},
+"Complete.dc.html":{"x":1410,"y":964,"w":390,"h":844,"title":"Session complete","radius":40},
+"Sounds.dc.html":{"x":1880,"y":964,"w":390,"h":844,"title":"Soundscapes","radius":40},
+"Mixer.dc.html":{"x":2350,"y":964,"w":390,"h":844,"title":"Mixer","radius":40},
+"Decorate.dc.html":{"x":0,"y":1928,"w":390,"h":844,"title":"Decorate","radius":40},
+"Mailbox.dc.html":{"x":470,"y":1928,"w":390,"h":844,"title":"Mailbox","radius":40},
+"Letter.dc.html":{"x":940,"y":1928,"w":390,"h":844,"title":"Open letter","radius":40},
+"SendNote.dc.html":{"x":1410,"y":1928,"w":390,"h":844,"title":"Send a letter (yours)","radius":40},
+"Settings.dc.html":{"x":1880,"y":1928,"w":390,"h":844,"title":"Settings","radius":40}
+},"order":["Main.dc.html","GardenWinter.dc.html","GardenSpring.dc.html","GardenSummer.dc.html","Welcome.dc.html","SessionPicker.dc.html","Player.dc.html","Complete.dc.html","Sounds.dc.html","Mixer.dc.html","Decorate.dc.html","Mailbox.dc.html","Letter.dc.html","SendNote.dc.html","Settings.dc.html"],"notes":{},"designSystems":[]}

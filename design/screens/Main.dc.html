@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Garden home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 56px 20px 28px; display: flex; flex-direction: column; gap: 16px; background: #FBF5EE; font-family: Nunito, system-ui, sans-serif; color: #3B2A20">
+
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-family: Fredoka, Nunito, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.1">Good evening</h1>
+<p style="margin: 0; font-size: 15px; font-weight: 500; color: #6B5446">{{line}}</p>
+</div>
+<div style="display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #EADFD2; font-weight: 800; font-size: 15px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B8F4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"></path><path d="M12 13c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 15c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"></path></svg>
+<span>12 seeds</span>
+</div>
+</div>
+
+<div style="flex: 1 1 auto; min-height: 0; border-radius: 28px; overflow: hidden; background: {{c.sky}}">
+<svg width="100%" height="100%" viewBox="0 0 350 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A sleepy cat curled on a cushion in a cosy seasonal garden, with a tree, a mailbox holding a letter, and falling leaves">
+<rect x="0" y="0" width="350" height="460" fill="{{c.sky}}"></rect>
+<circle cx="278" cy="74" r="28" fill="{{c.sun}}"></circle>
+<ellipse cx="110" cy="92" rx="5" ry="3" fill="{{c.particle}}" transform="rotate(30 110 92)"></ellipse>
+<ellipse cx="200" cy="142" rx="5" ry="3" fill="{{c.particle}}" transform="rotate(-20 200 142)"></ellipse>
+<ellipse cx="302" cy="182" rx="5" ry="3" fill="{{c.particle}}" transform="rotate(45 302 182)"></ellipse>
+<ellipse cx="160" cy="62" rx="4" ry="2.5" fill="{{c.particle}}" transform="rotate(10 160 62)"></ellipse>
+<ellipse cx="236" cy="226" rx="5" ry="3" fill="{{c.particle}}" transform="rotate(-35 236 226)"></ellipse>
+<ellipse cx="128" cy="250" rx="4" ry="2.5" fill="{{c.particle}}" transform="rotate(60 128 250)"></ellipse>
+<path d="M0 290 Q 95 235 185 272 T 350 252 V460 H0 Z" fill="{{c.hillFar}}"></path>
+<path d="M0 336 Q 130 304 350 330 V460 H0 Z" fill="{{c.ground}}"></path>
+<rect x="50" y="190" width="18" height="160" rx="6" fill="{{c.trunk}}"></rect>
+<circle cx="26" cy="206" r="32" fill="{{c.leafDark}}"></circle>
+<circle cx="94" cy="204" r="36" fill="{{c.leafDark}}"></circle>
+<circle cx="59" cy="178" r="50" fill="{{c.leaf}}"></circle>
+<circle cx="62" cy="140" r="30" fill="{{c.leaf}}"></circle>
+<rect x="288" y="300" width="9" height="72" rx="3" fill="{{c.trunk}}"></rect>
+<rect x="276" y="258" width="24" height="16" rx="2" fill="#FFFFFF" stroke="#D9C7B4" stroke-width="1.5" transform="rotate(-10 288 266)"></rect>
+<rect x="266" y="268" width="52" height="36" rx="16" fill="#F7EFE6" stroke="{{c.trunk}}" stroke-width="2.5"></rect>
+<rect x="318" y="262" width="4" height="28" rx="2" fill="{{c.accent}}"></rect>
+<rect x="318" y="262" width="18" height="11" rx="2" fill="{{c.accent}}"></rect>
+<circle cx="226" cy="394" r="17" fill="{{c.decor}}"></circle>
+<rect x="223" y="373" width="5" height="8" rx="2" fill="{{c.leafDark}}"></rect>
+<circle cx="254" cy="402" r="11" fill="{{c.decor}}"></circle>
+<rect x="252" y="388" width="4" height="6" rx="2" fill="{{c.leafDark}}"></rect>
+<circle cx="70" cy="402" r="13" fill="{{c.decor}}"></circle>
+<ellipse cx="172" cy="402" rx="80" ry="20" fill="{{c.cushion}}"></ellipse>
+<path d="M214 392 Q 252 388 240 366 Q 230 354 214 364" fill="none" stroke="#E8A060" stroke-width="12" stroke-linecap="round"></path>
+<ellipse cx="180" cy="376" rx="54" ry="30" fill="#E8A060"></ellipse>
+<path d="M172 350 q6 10 0 20" fill="none" stroke="#C97C3E" stroke-width="5" stroke-linecap="round"></path>
+<path d="M192 349 q6 10 0 20" fill="none" stroke="#C97C3E" stroke-width="5" stroke-linecap="round"></path>
+<path d="M211 355 q5 8 0 16" fill="none" stroke="#C97C3E" stroke-width="5" stroke-linecap="round"></path>
+<polygon points="113,354 117,328 135,346" fill="#E8A060"></polygon>
+<polygon points="139,344 155,326 157,352" fill="#E8A060"></polygon>
+<polygon points="118,348 120,336 129,345" fill="#F3C9A0"></polygon>
+<polygon points="144,343 152,334 153,348" fill="#F3C9A0"></polygon>
+<circle cx="135" cy="368" r="26" fill="#E8A060"></circle>
+<ellipse cx="134" cy="379" rx="12" ry="8" fill="#F8E3CC"></ellipse>
+<path d="M119 366 q5 4 10 0" fill="none" stroke="#3B2A20" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M139 366 q5 4 10 0" fill="none" stroke="#3B2A20" stroke-width="2.2" stroke-linecap="round"></path>
+<polygon points="131,374 137,374 134,378" fill="#C2574A"></polygon>
+<path d="M112 386 Q 134 400 160 388 L160 396 Q 134 408 112 394 Z" fill="{{c.accent}}"></path>
+<rect x="148" y="392" width="10" height="20" rx="3" fill="{{c.accent}}"></rect>
+<ellipse cx="160" cy="402" rx="12" ry="7" fill="#F8E3CC"></ellipse>
+<ellipse cx="184" cy="404" rx="12" ry="7" fill="#F8E3CC"></ellipse>
+<text x="102" y="322" font-family="Fredoka, sans-serif" font-size="16" font-weight="600" fill="#3B2A20" opacity="0.55">z</text>
+<text x="88" y="302" font-family="Fredoka, sans-serif" font-size="22" font-weight="600" fill="#3B2A20" opacity="0.55">Z</text>
+</svg>
+</div>
+
+<button type="button" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 16px; border-radius: 20px; background: #FFFFFF; border: 1px solid #EADFD2; font-family: Nunito, sans-serif; color: #3B2A20; text-align: left; cursor: pointer">
+<span style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none; border-radius: 999px; background: {{c.sky}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B2A20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+</span>
+<span style="display: flex; flex-direction: column; gap: 1px; flex: 1 1 auto">
+<span style="font-weight: 800; font-size: 16px">A new letter is waiting</span>
+<span style="font-weight: 500; font-size: 14px; color: #6B5446">Check the mailbox</span>
+</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B5446" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+
+<button type="button" style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 60px; border: none; border-radius: 30px; background: {{c.accent}}; color: #FFFFFF; font-family: Fredoka, Nunito, sans-serif; font-weight: 600; font-size: 20px; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c-4 0-8-2-9-6 3 0 6 1 9 4 3-3 6-4 9-4-1 4-5 6-9 6z"></path><path d="M12 18c-2-2-3-5-3-8 1-2 2-4 3-6 1 2 2 4 3 6 0 3-1 6-3 8z"></path></svg>
+<span>Meditate</span>
+</button>
+
+<div style="display: flex; gap: 12px">
+<button type="button" style="flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border: none; border-radius: 26px; background: #F1E6DA; color: #3B2A20; font-family: Nunito, sans-serif; font-weight: 800; font-size: 16px; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2"></path><path d="M7 8v8"></path><path d="M11 5v14"></path><path d="M15 9v6"></path><path d="M19 11v2"></path></svg>
+<span>Sounds</span>
+</button>
+<button type="button" style="flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border: none; border-radius: 26px; background: #F1E6DA; color: #3B2A20; font-family: Nunito, sans-serif; font-weight: 800; font-size: 16px; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="2.5"></circle><path d="M12 6.5c0-2 1-3.5 2.5-3.5S17 4.5 15.5 7"></path><path d="M9.5 9c-2 0-3.5-1-3.5-2.5S7.5 4 9.5 5.5"></path><path d="M14.5 9c2 0 3.5 1 3.5 2.5s-1.5 2.5-3.5 1"></path><path d="M12 11.5V21"></path><path d="M12 17c-2-2-4-2-5-1"></path></svg>
+<span>Decorate</span>
+</button>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"season":{"editor":"enum","options":["autumn","winter","spring","summer"],"default":"autumn"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+var P = {
+autumn: { sky: '#F4D8C2', sun: '#F6B98A', hillFar: '#D9A47E', ground: '#C98B64', leaf: '#D9622B', leafDark: '#B5481F', trunk: '#6B4330', decor: '#E07B39', particle: '#D9622B', accent: '#8C3B2B', cushion: '#EBD0B2' },
+winter: { sky: '#DCE6EE', sun: '#F4F1E8', hillFar: '#B9C9D6', ground: '#EEF2F5', leaf: '#6E8F82', leafDark: '#557568', trunk: '#5A4436', decor: '#C9D6E0', particle: '#FFFFFF', accent: '#3D5A80', cushion: '#C7D3DD' },
+spring: { sky: '#E4EFD9', sun: '#FBE6A2', hillFar: '#B7D3A0', ground: '#9CC487', leaf: '#F2B5C4', leafDark: '#E08FA5', trunk: '#6B4F3A', decor: '#F7D35E', particle: '#F2B5C4', accent: '#3F6E44', cushion: '#F6E3C9' },
+summer: { sky: '#CFE6F2', sun: '#FFD66B', hillFar: '#9DCB8A', ground: '#7DB86A', leaf: '#4E9A4A', leafDark: '#3A7D3A', trunk: '#6B4F3A', decor: '#F2885A', particle: '#FFE9A8', accent: '#B5482E', cushion: '#F7E1B5' }
+};
+var L = {
+autumn: 'The leaves are falling softly',
+winter: 'Snow is settling on the garden',
+spring: 'Something is blooming',
+summer: 'Warm grass, slow breaths'
+};
+var s = this.props.season ?? 'autumn';
+if (!P[s]) { s = 'autumn'; }
+return { c: P[s], line: L[s] };
+}
+}
+</script>
+</body>
+</html>
