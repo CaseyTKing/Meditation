@@ -83,16 +83,30 @@ struct SVGNode: Sendable {
         SVGNode(kind: .text(string, at: CGPoint(x: x, y: y), size: size, weight: weight, family: family), style: style)
     }
 
-    func offset(_ dx: CGFloat, _ dy: CGFloat) -> SVGNode {
+    /// Applies a translate/uniform-scale transform (rotations stay about the moved centre).
+    func applying(_ t: CGAffineTransform) -> SVGNode {
         var copy = self
-        let t = CGAffineTransform(translationX: dx, y: dy)
+        let scale = sqrt(abs(t.a * t.d - t.b * t.c))
         switch kind {
         case .path(let p): copy.kind = .path(p.applying(t))
         case let .text(s, at, size, weight, family):
-            copy.kind = .text(s, at: at.applying(t), size: size, weight: weight, family: family)
+            copy.kind = .text(s, at: at.applying(t), size: size * scale, weight: weight, family: family)
         }
+        copy.style.lineWidth *= scale
+        copy.style.dash = style.dash.map { $0 * scale }
         if let r = rotation { copy.rotation = (r.degrees, r.center.applying(t)) }
         return copy
+    }
+}
+
+extension Array where Element == SVGNode {
+    /// Maps nodes drawn in `from` (a viewBox) into `to`, like a nested `<svg>` with `xMidYMid meet`.
+    func placed(from: CGRect, into to: CGRect) -> [SVGNode] {
+        let s = Swift.min(to.width / from.width, to.height / from.height)
+        let tx = to.minX + (to.width - from.width * s) / 2 - from.minX * s
+        let ty = to.minY + (to.height - from.height * s) / 2 - from.minY * s
+        let t = CGAffineTransform(a: s, b: 0, c: 0, d: s, tx: tx, ty: ty)
+        return map { $0.applying(t) }
     }
 }
 
