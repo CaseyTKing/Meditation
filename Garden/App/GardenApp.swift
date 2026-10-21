@@ -2,7 +2,18 @@ import SwiftUI
 
 @main
 struct GardenApp: App {
-    @State private var app = AppState.sample()
+    @State private var app = GardenApp.makeState()
+
+    @MainActor
+    private static func makeState() -> AppState {
+        do {
+            return AppState(store: try Store())
+        } catch {
+            // Without storage the app still works for this launch.
+            print("Couldn't open the store: \(error)")
+            return AppState()
+        }
+    }
 
     var body: some Scene {
         WindowGroup {

@@ -27,7 +27,9 @@ struct RootView: View {
         .fullScreenCover(isPresented: Binding(get: { app.completedSession != nil },
                                               set: { if !$0 { app.completedSession = nil } })) {
             if let result = app.completedSession {
-                CompleteView(result: result, onPlant: {
+                CompleteView(result: result, onMood: { mood in
+                    app.setMood(mood, for: result.config.id)
+                }, onPlant: {
                     app.completedSession = nil
                     app.path = [.decorate]
                 }, onHome: {
@@ -70,9 +72,7 @@ struct RootView: View {
     private func finish(_ model: PlayerModel) {
         model.stop()
         app.activeSession = nil
-        guard model.counts else { return }
-        app.completedSession = SessionResult(config: model.config, completedSeconds: Int(model.elapsed),
-                                             seedsEarned: 3)
+        app.completedSession = app.recordSession(model.config, completedSeconds: Int(model.elapsed))
     }
 
     @ViewBuilder private var toast: some View {

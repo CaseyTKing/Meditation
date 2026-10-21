@@ -6,8 +6,6 @@ struct SettingsView: View {
     @State private var pickingTimer = false
     @State private var renaming = false
     @State private var newName = ""
-    var onRemindersChange: (Bool) -> Void = { _ in }
-    var onLetterAlertsChange: (Bool) -> Void = { _ in }
 
     var body: some View {
         @Bindable var app = app
@@ -19,7 +17,7 @@ struct SettingsView: View {
                     ToggleRow(title: "Gentle reminders",
                               subtitle: "Every evening at \(app.settings.reminderTimeText)",
                               isOn: Binding(get: { app.settings.reminderOn },
-                                            set: { app.settings.reminderOn = $0; onRemindersChange($0) }),
+                                            set: { app.setReminders($0) }),
                               standalone: false)
                         .contentShape(Rectangle())
                         .simultaneousGesture(TapGesture().onEnded { editingTime = true })
@@ -27,7 +25,7 @@ struct SettingsView: View {
                     CardDivider()
                     ToggleRow(title: "New letter alerts", subtitle: "Tell me when something's in the mailbox",
                               isOn: Binding(get: { app.settings.letterAlerts },
-                                            set: { app.settings.letterAlerts = $0; onLetterAlertsChange($0) }),
+                                            set: { app.setLetterAlerts($0) }),
                               standalone: false)
                 }
 

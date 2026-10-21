@@ -9,7 +9,6 @@ struct CompanionScreen: View {
     @State private var happyUntil: Date?
     @State private var shakes: [Accessory: Int] = [:]
     @State private var message: String?
-    var onBuy: (Accessory) -> Bool = { _ in false }
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 10), count: 3)
 
@@ -113,17 +112,13 @@ struct CompanionScreen: View {
     }
 
     private func priceText(_ acc: Accessory) -> String {
-        if app.ownedAccessories.contains(acc) || acc.price == 0 {
-            return acc == .auto ? "Seasonal" : "Owned"
-        }
+        if app.owns(acc) { return acc == .auto ? "Seasonal" : "Owned" }
         return "\(acc.price) seeds"
     }
 
     private func choose(_ acc: Accessory) {
         message = nil
-        if app.ownedAccessories.contains(acc) || acc.price == 0 {
-            draft.accessory = acc
-        } else if onBuy(acc) {
+        if app.owns(acc) || app.buyAccessory(acc) {
             draft.accessory = acc
         } else {
             message = "You need \(acc.price - app.seedBalance) more seeds"

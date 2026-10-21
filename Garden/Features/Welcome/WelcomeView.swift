@@ -68,8 +68,8 @@ struct WelcomeView: View {
         final.name = name.trimmingCharacters(in: .whitespaces).isEmpty
             ? Copy.namePlaceholder(appearance.species) : name.trimmingCharacters(in: .whitespaces)
         app.companion = final
-        app.settings.reminderOn = reminders
         app.hasOnboarded = true
+        app.setReminders(reminders)
         onFinish()
     }
 }
