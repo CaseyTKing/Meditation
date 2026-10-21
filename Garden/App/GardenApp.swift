@@ -2,6 +2,8 @@ import SwiftUI
 
 @main
 struct GardenApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    @Environment(\.scenePhase) private var scenePhase
     @State private var app = GardenApp.makeState()
     #if DEBUG
     /// Read once: the scene body re-evaluates, and each read builds fresh sample state.
@@ -30,6 +32,12 @@ struct GardenApp: App {
             #else
             RootView().environment(app)
             #endif
+        }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            guard phase == .active else { return }
+            AppDelegate.app = app
+            app.seasons.start()
+            Task { await app.letterService.refresh() }
         }
     }
 }

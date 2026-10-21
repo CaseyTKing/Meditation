@@ -66,6 +66,7 @@ struct SessionResult: Equatable, Sendable {
 final class AppState {
     let seasons: SeasonService
     @ObservationIgnored private let store: Store?
+    @ObservationIgnored lazy var letterService = LetterService(app: self)
     @ObservationIgnored private var loading = false
 
     var settings = UserSettings() {

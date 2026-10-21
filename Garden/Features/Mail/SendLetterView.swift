@@ -14,6 +14,7 @@ struct SendLetterView: View {
     @State private var photo: Data?
     @State private var showDatePicker = false
     @State private var sending = false
+    @State private var error: String?
     var onSend: (Letter) async throws -> Void = { _ in }
 
     private let columns = [GridItem(.flexible(), spacing: 8), GridItem(.flexible())]
@@ -25,6 +26,13 @@ struct SendLetterView: View {
                     Button("Sent") { app.path.append(.sentLetters) }
                         .font(.chip).foregroundStyle(Color.clay)
                         .frame(minWidth: 44, minHeight: 44)
+                }
+
+                if let error {
+                    Text(error).font(.caption14).foregroundStyle(Color.clay)
+                        .padding(.vertical, 10).padding(.horizontal, 14)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color.peach, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 }
 
                 Field(label: "Envelope title") {
@@ -126,6 +134,7 @@ struct SendLetterView: View {
         let letter = Letter(title: title.trimmingCharacters(in: .whitespaces), body: bodyText, photo: photo,
                             seal: seal, rule: rule, deliverAt: rule == .date ? date : nil)
         sending = true
+        error = nil
         Task {
             defer { sending = false }
             do {
@@ -133,7 +142,7 @@ struct SendLetterView: View {
                 app.show("Sealed and on its way")
                 dismiss()
             } catch {
-                app.show(error.localizedDescription)
+                self.error = error.localizedDescription
             }
         }
     }

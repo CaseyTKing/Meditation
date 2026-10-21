@@ -39,17 +39,16 @@ struct RootView: View {
                 .environment(\.season, app.season)
             }
         }
-        .sheet(item: $app.openLetter) { letter in
+        .sheet(item: $app.openLetter, onDismiss: markOpenedRead) { letter in
             LetterView(letter: letter) {
-                if let i = app.letters.firstIndex(where: { $0.id == letter.id }) { app.letters[i].heartedAt = .now }
+                app.letterService.sendHeart(letter.id)
             } onKeep: {
-                if let i = app.letters.firstIndex(where: { $0.id == letter.id }),
-                   app.letters[i].readAt == nil { app.letters[i].readAt = .now }
                 app.openLetter = nil
             }
             .environment(\.season, app.season)
         }
         .overlay(alignment: .top) { toast }
+        .onChange(of: app.openLetter?.id) { _, id in if let id { lastOpened = id } }
     }
 
     @ViewBuilder
@@ -60,7 +59,7 @@ struct RootView: View {
         case .mixer(let id): MixerView(editing: id)
         case .decorate: DecorateView()
         case .mailbox: MailboxView()
-        case .sendLetter: SendLetterView()
+        case .sendLetter: SendLetterView { try await app.letterService.send($0) }
         case .sentLetters: SentLettersView()
         case .settings: SettingsView()
         case .companion: CompanionScreen()
@@ -69,10 +68,24 @@ struct RootView: View {
         }
     }
 
+    @State private var lastOpened: UUID?
+
+    /// Closing the letter, however it's closed, marks it read.
+    private func markOpenedRead() {
+        if let id = lastOpened { app.letterService.markRead(id) }
+    }
+
     private func finish(_ model: PlayerModel) {
         model.stop()
         app.activeSession = nil
         app.completedSession = app.recordSession(model.config, completedSeconds: Int(model.elapsed))
+        // "After her next session" letters arrive now.
+        if app.completedSession != nil, !app.letterService.sessionCompleted().isEmpty {
+            Task {
+                try? await Task.sleep(for: .seconds(1))
+                app.show("A letter just arrived in the mailbox 💌")
+            }
+        }
     }
 
     @ViewBuilder private var toast: some View {
