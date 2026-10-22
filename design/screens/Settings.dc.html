@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 56px 20px 28px; display: flex; flex-direction: column; gap: 18px; background: #FBF5EE; font-family: Nunito, system-ui, sans-serif; color: #3B2A20">
+
+<div style="display: flex; align-items: center; gap: 12px">
+<button type="button" aria-label="Back" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border: none; border-radius: 999px; background: #F1E6DA; color: #3B2A20; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<h1 style="margin: 0; font-family: Fredoka, Nunito, sans-serif; font-weight: 600; font-size: 26px">Settings</h1>
+</div>
+
+<div style="display: flex; flex-direction: column; border-radius: 22px; background: #FFFFFF; border: 1px solid #EADFD2; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #F1E6DA">
+<span style="flex: 1 1 auto; display: flex; flex-direction: column">
+<span style="font-weight: 800; font-size: 16px">Gentle reminders</span>
+<span style="font-weight: 500; font-size: 14px; color: #6B5446">Every evening at 9:30 pm</span>
+</span>
+<button type="button" aria-pressed="true" aria-label="Gentle reminders" style="width: 52px; height: 32px; flex: none; padding: 3px; border: none; border-radius: 999px; background: #8C3B2B; display: flex; justify-content: flex-end; cursor: pointer"><span style="width: 26px; height: 26px; border-radius: 999px; background: #FFFFFF"></span></button>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+<span style="flex: 1 1 auto; display: flex; flex-direction: column">
+<span style="font-weight: 800; font-size: 16px">New letter alerts</span>
+<span style="font-weight: 500; font-size: 14px; color: #6B5446">Tell me when something's in the mailbox</span>
+</span>
+<button type="button" aria-pressed="true" aria-label="New letter alerts" style="width: 52px; height: 32px; flex: none; padding: 3px; border: none; border-radius: 999px; background: #8C3B2B; display: flex; justify-content: flex-end; cursor: pointer"><span style="width: 26px; height: 26px; border-radius: 999px; background: #FFFFFF"></span></button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; border-radius: 22px; background: #FFFFFF; border: 1px solid #EADFD2; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #F1E6DA">
+<span style="flex: 1 1 auto; display: flex; flex-direction: column">
+<span style="font-weight: 800; font-size: 16px">Spatial audio</span>
+<span style="font-weight: 500; font-size: 14px; color: #6B5446">Best with headphones</span>
+</span>
+<button type="button" aria-pressed="true" aria-label="Spatial audio" style="width: 52px; height: 32px; flex: none; padding: 3px; border: none; border-radius: 999px; background: #8C3B2B; display: flex; justify-content: flex-end; cursor: pointer"><span style="width: 26px; height: 26px; border-radius: 999px; background: #FFFFFF"></span></button>
+</div>
+<button type="button" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: none; background: transparent; font-family: Nunito, sans-serif; color: #3B2A20; text-align: left; cursor: pointer">
+<span style="flex: 1 1 auto; font-weight: 800; font-size: 16px">Sleep timer</span>
+<span style="font-weight: 700; font-size: 15px; color: #6B5446">30 min</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B5446" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border-radius: 22px; background: #FFFFFF; border: 1px solid #EADFD2">
+<span style="display: flex; flex-direction: column">
+<span style="font-weight: 800; font-size: 16px">Season</span>
+<span style="font-weight: 500; font-size: 14px; color: #6B5446">Auto follows the calendar</span>
+</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" aria-pressed="true" style="height: 40px; padding: 0 14px; border-radius: 999px; border: none; background: #8C3B2B; font-family: Nunito, sans-serif; font-weight: 800; font-size: 14px; color: #FFFFFF; cursor: pointer">Auto</button>
+<button type="button" aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #EADFD2; background: #FFFFFF; font-family: Nunito, sans-serif; font-weight: 800; font-size: 14px; color: #3B2A20; cursor: pointer">Autumn</button>
+<button type="button" aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #EADFD2; background: #FFFFFF; font-family: Nunito, sans-serif; font-weight: 800; font-size: 14px; color: #3B2A20; cursor: pointer">Winter</button>
+<button type="button" aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #EADFD2; background: #FFFFFF; font-family: Nunito, sans-serif; font-weight: 800; font-size: 14px; color: #3B2A20; cursor: pointer">Spring</button>
+<button type="button" aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #EADFD2; background: #FFFFFF; font-family: Nunito, sans-serif; font-weight: 800; font-size: 14px; color: #3B2A20; cursor: pointer">Summer</button>
+</div>
+</div>
+
+<button type="button" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 22px; border: 1px solid #EADFD2; background: #FFFFFF; font-family: Nunito, sans-serif; color: #3B2A20; text-align: left; cursor: pointer">
+<span style="flex: 1 1 auto; font-weight: 800; font-size: 16px">Cat's name</span>
+<span style="font-weight: 700; font-size: 15px; color: #6B5446">Biscuit</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B5446" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

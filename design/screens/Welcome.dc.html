@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 56px 24px 28px; display: flex; flex-direction: column; gap: 24px; background: #FBF5EE; font-family: Nunito, system-ui, sans-serif; color: #3B2A20">
+
+<div style="display: flex; align-items: center; justify-content: center; height: 300px; border-radius: 32px; background: #F4D8C2">
+<svg viewBox="84 300 180 126" width="280" height="196" role="img" aria-label="A ginger cat in a scarf, awake and smiling on a cushion">
+<ellipse cx="172" cy="402" rx="80" ry="20" fill="#EBD0B2"></ellipse>
+<path d="M214 392 Q 252 388 240 366 Q 230 354 214 364" fill="none" stroke="#E8A060" stroke-width="12" stroke-linecap="round"></path>
+<ellipse cx="180" cy="376" rx="54" ry="30" fill="#E8A060"></ellipse>
+<path d="M172 350 q6 10 0 20" fill="none" stroke="#C97C3E" stroke-width="5" stroke-linecap="round"></path>
+<path d="M192 349 q6 10 0 20" fill="none" stroke="#C97C3E" stroke-width="5" stroke-linecap="round"></path>
+<path d="M211 355 q5 8 0 16" fill="none" stroke="#C97C3E" stroke-width="5" stroke-linecap="round"></path>
+<polygon points="113,354 117,328 135,346" fill="#E8A060"></polygon>
+<polygon points="139,344 155,326 157,352" fill="#E8A060"></polygon>
+<polygon points="118,348 120,336 129,345" fill="#F3C9A0"></polygon>
+<polygon points="144,343 152,334 153,348" fill="#F3C9A0"></polygon>
+<circle cx="135" cy="368" r="26" fill="#E8A060"></circle>
+<ellipse cx="134" cy="379" rx="12" ry="8" fill="#F8E3CC"></ellipse>
+<circle cx="124" cy="366" r="3.4" fill="#3B2A20"></circle>
+<circle cx="144" cy="366" r="3.4" fill="#3B2A20"></circle>
+<circle cx="125" cy="365" r="1" fill="#FFFFFF"></circle>
+<circle cx="145" cy="365" r="1" fill="#FFFFFF"></circle>
+<polygon points="131,374 137,374 134,378" fill="#C2574A"></polygon>
+<path d="M130 380 q4 3 8 0" fill="none" stroke="#3B2A20" stroke-width="1.6" stroke-linecap="round"></path>
+<path d="M112 386 Q 134 400 160 388 L160 396 Q 134 408 112 394 Z" fill="#8C3B2B"></path>
+<rect x="148" y="392" width="10" height="20" rx="3" fill="#8C3B2B"></rect>
+<ellipse cx="160" cy="402" rx="12" ry="7" fill="#F8E3CC"></ellipse>
+<ellipse cx="184" cy="404" rx="12" ry="7" fill="#F8E3CC"></ellipse>
+<ellipse cx="230" cy="318" rx="5" ry="3" fill="#D9622B" transform="rotate(30 230 318)"></ellipse>
+<ellipse cx="102" cy="330" rx="4" ry="2.5" fill="#D9622B" transform="rotate(-20 102 330)"></ellipse>
+</svg>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-family: Fredoka, Nunito, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.15">Hello, I'm your garden cat</h1>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.45; color: #6B5446">Give me a name and I'll keep you company while you breathe.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="catname" style="font-weight: 800; font-size: 15px">Cat's name</label>
+<input id="catname" type="text" placeholder="Biscuit" style="height: 52px; box-sizing: border-box; padding: 0 18px; border-radius: 18px; border: 1px solid #D9C7B4; background: #FFFFFF; font-family: Nunito, sans-serif; font-size: 17px; color: #3B2A20">
+</div>
+
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 20px; background: #FFFFFF; border: 1px solid #EADFD2">
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto">
+<span style="font-weight: 800; font-size: 16px">Gentle reminders</span>
+<span style="font-weight: 500; font-size: 14px; color: #6B5446">A nudge to breathe, and a ping when a letter arrives</span>
+</span>
+<button type="button" aria-pressed="true" aria-label="Gentle reminders" style="width: 52px; height: 32px; flex: none; padding: 3px; border: none; border-radius: 999px; background: #8C3B2B; display: flex; justify-content: flex-end; cursor: pointer"><span style="width: 26px; height: 26px; border-radius: 999px; background: #FFFFFF"></span></button>
+</div>
+
+<div style="flex: 1 1 auto"></div>
+
+<button type="button" style="width: 100%; height: 60px; border: none; border-radius: 30px; background: #8C3B2B; color: #FFFFFF; font-family: Fredoka, Nunito, sans-serif; font-weight: 600; font-size: 20px; cursor: pointer">Let's begin</button>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

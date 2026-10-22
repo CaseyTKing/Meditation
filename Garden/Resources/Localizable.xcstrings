@@ -1,0 +1,138 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "species.breathes.cat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The cat breathes with you"
+          }
+        }
+      }
+    },
+    "species.breathes.dog": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pup breathes with you"
+          }
+        }
+      }
+    },
+    "species.nameLabel.cat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cat's name"
+          }
+        }
+      }
+    },
+    "species.nameLabel.dog": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dog's name"
+          }
+        }
+      }
+    },
+    "species.placeholder.cat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biscuit"
+          }
+        }
+      }
+    },
+    "species.placeholder.dog": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Honey"
+          }
+        }
+      }
+    },
+    "species.purr.cat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cat purring"
+          }
+        }
+      }
+    },
+    "species.purr.dog": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soft snoring"
+          }
+        }
+      }
+    },
+    "species.sleep.cat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drift off with the cat"
+          }
+        }
+      }
+    },
+    "species.sleep.dog": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drift off with the pup"
+          }
+        }
+      }
+    },
+    "species.welcome.cat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hello, I'm your garden cat"
+          }
+        }
+      }
+    },
+    "species.welcome.dog": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hello, I'm your garden pup"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

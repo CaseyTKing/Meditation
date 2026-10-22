@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Send a letter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 56px 20px 28px; display: flex; flex-direction: column; gap: 18px; background: #FBF5EE; font-family: Nunito, system-ui, sans-serif; color: #3B2A20">
+
+<div style="display: flex; align-items: center; gap: 12px">
+<button type="button" aria-label="Back" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border: none; border-radius: 999px; background: #F1E6DA; color: #3B2A20; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<div style="display: flex; flex-direction: column">
+<h1 style="margin: 0; font-family: Fredoka, Nunito, sans-serif; font-weight: 600; font-size: 26px">Write a letter</h1>
+<p style="margin: 0; font-size: 14px; font-weight: 500; color: #6B5446">Only you can see this screen</p>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="title" style="font-weight: 800; font-size: 15px">Envelope title</label>
+<input id="title" type="text" placeholder="Open when you can't sleep" style="height: 50px; box-sizing: border-box; padding: 0 16px; border-radius: 16px; border: 1px solid #D9C7B4; background: #FFFFFF; font-family: Nunito, sans-serif; font-size: 16px; color: #3B2A20">
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="body" style="font-weight: 800; font-size: 15px">Your letter</label>
+<textarea id="body" rows="5" placeholder="Hey you, I hope today was gentle…" style="box-sizing: border-box; padding: 14px 16px; border-radius: 16px; border: 1px solid #D9C7B4; background: #FFFFFF; font-family: Nunito, sans-serif; font-size: 16px; line-height: 1.45; color: #3B2A20; resize: none"></textarea>
+</div>
+
+<button type="button" style="height: 56px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; border: 2px dashed #D9C7B4; background: transparent; font-family: Nunito, sans-serif; font-weight: 800; font-size: 15px; color: #8C3B2B; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+Add a photo
+</button>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 800">When should it arrive?</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" aria-pressed="false" style="height: 46px; border-radius: 14px; border: 1px solid #EADFD2; background: #FFFFFF; font-family: Nunito, sans-serif; font-weight: 700; font-size: 14px; color: #3B2A20; cursor: pointer">Right now</button>
+<button type="button" aria-pressed="true" style="height: 46px; border-radius: 14px; border: none; background: #8C3B2B; font-family: Nunito, sans-serif; font-weight: 700; font-size: 14px; color: #FFFFFF; cursor: pointer">After her next session</button>
+<button type="button" aria-pressed="false" style="height: 46px; border-radius: 14px; border: 1px solid #EADFD2; background: #FFFFFF; font-family: Nunito, sans-serif; font-weight: 700; font-size: 14px; color: #3B2A20; cursor: pointer">Tonight at bedtime</button>
+<button type="button" aria-pressed="false" style="height: 46px; border-radius: 14px; border: 1px solid #EADFD2; background: #FFFFFF; font-family: Nunito, sans-serif; font-weight: 700; font-size: 14px; color: #3B2A20; cursor: pointer">Pick a date</button>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 800">Wax seal</h2>
+<div style="display: flex; gap: 10px">
+<button type="button" aria-label="Clay seal" aria-pressed="true" style="width: 36px; height: 36px; border-radius: 999px; border: 3px solid #FBF5EE; outline: 2px solid #3B2A20; background: #8C3B2B; cursor: pointer"></button>
+<button type="button" aria-label="Sage seal" aria-pressed="false" style="width: 36px; height: 36px; border-radius: 999px; border: none; background: #5E8C61; cursor: pointer"></button>
+<button type="button" aria-label="Sky seal" aria-pressed="false" style="width: 36px; height: 36px; border-radius: 999px; border: none; background: #3D5A80; cursor: pointer"></button>
+<button type="button" aria-label="Blush seal" aria-pressed="false" style="width: 36px; height: 36px; border-radius: 999px; border: none; background: #E08FA5; cursor: pointer"></button>
+</div>
+</div>
+
+<div style="flex: 1 1 auto"></div>
+
+<button type="button" style="width: 100%; height: 60px; border: none; border-radius: 30px; background: #8C3B2B; color: #FFFFFF; font-family: Fredoka, Nunito, sans-serif; font-weight: 600; font-size: 20px; cursor: pointer">Seal and send</button>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
