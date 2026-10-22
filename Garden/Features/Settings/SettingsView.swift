@@ -22,11 +22,13 @@ struct SettingsView: View {
                         .contentShape(Rectangle())
                         .simultaneousGesture(TapGesture().onEnded { editingTime = true })
                         .accessibilityHint("Double tap the row to change the time")
+                    #if LETTERS
                     CardDivider()
                     ToggleRow(title: "New letter alerts", subtitle: "Tell me when something's in the mailbox",
                               isOn: Binding(get: { app.settings.letterAlerts },
                                             set: { app.setLetterAlerts($0) }),
                               standalone: false)
+                    #endif
                 }
 
                 GroupedCard {
@@ -82,8 +84,10 @@ struct SettingsView: View {
                 GroupedCard {
                     ToggleRow(title: "Haptics", subtitle: "Little taps when you choose things",
                               isOn: $app.settings.haptics, standalone: false)
+                    #if LETTERS
                     CardDivider()
                     ValueRow(title: "Pair with your partner", value: pairingText) { app.path.append(.pairing) }
+                    #endif
                     CardDivider()
                     ValueRow(title: "About", value: "") { app.path.append(.about) }
                 }
@@ -106,6 +110,7 @@ struct SettingsView: View {
         }
     }
 
+    #if LETTERS
     private var pairingText: String {
         switch app.settings.role {
         case .unpaired: "Not yet"
@@ -113,6 +118,7 @@ struct SettingsView: View {
         case .writer: "Writing"
         }
     }
+    #endif
 
     private var reminderTimeSheet: some View {
         @Bindable var app = app
@@ -145,9 +151,9 @@ struct AboutView: View {
         ScreenScroll {
             VStack(alignment: .leading, spacing: 18) {
                 ScreenHeader(title: "About")
-                Text("Garden is a small, cosy place to breathe, made by hand for one person.")
+                Text("RimySpace is a small, cosy place to breathe, made by hand for one person.")
                     .font(.body16).lineHeight(1.45, fontSize: 16).foregroundStyle(Color.ink)
-                Text("Fonts: Fredoka, Nunito and Caveat, under the SIL Open Font License. No analytics, no third-party services: your garden and letters stay on your phone and in your private iCloud.")
+                Text("Fonts: Fredoka, Nunito and Caveat, under the SIL Open Font License. No analytics, no third-party services: everything in your garden stays on your phone.")
                     .font(.caption14).foregroundStyle(Color.inkMuted)
                 Text("Version \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0")")
                     .font(.micro).foregroundStyle(Color.inkMuted)

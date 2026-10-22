@@ -34,12 +34,16 @@ enum Route: Hashable {
     case sounds(pickerMode: Bool)
     case mixer(UUID?)
     case decorate
+    #if LETTERS
     case mailbox
     case sendLetter
     case sentLetters
+    #endif
     case settings
     case companion
+    #if LETTERS
     case pairing
+    #endif
     case about
 }
 
@@ -66,7 +70,9 @@ struct SessionResult: Equatable, Sendable {
 final class AppState {
     let seasons: SeasonService
     @ObservationIgnored private let store: Store?
+    #if LETTERS
     @ObservationIgnored lazy var letterService = LetterService(app: self)
+    #endif
     @ObservationIgnored private var loading = false
 
     var settings = UserSettings() {
@@ -97,10 +103,12 @@ final class AppState {
     var path: [Route] = []
     var activeSession: SessionConfig?
     var completedSession: SessionResult?
+    #if LETTERS
     var openLetter: Letter?
+    #endif
     var toast: String?
 
-    #if DEBUG
+    #if LETTERS && DEBUG
     /// Stores letters locally so the whole flow works on one device (§7.6).
     var simulatePartner = true
     #endif
@@ -129,6 +137,7 @@ final class AppState {
 
     var seedBalance: Int { ledger.balance }
     var season: Season { seasons.season }
+    #if LETTERS
     var unreadLetters: [Letter] { letters.filter(\.isUnread) }
     var hasUnreadLetter: Bool { !unreadLetters.isEmpty }
     var isWriter: Bool {
@@ -138,6 +147,10 @@ final class AppState {
         settings.role == .writer
         #endif
     }
+    #else
+    /// Letters are archived: the mailbox is scenery.
+    var hasUnreadLetter: Bool { false }
+    #endif
 
     func soundName(_ choice: SoundChoice) -> String {
         switch choice {
@@ -243,6 +256,7 @@ final class AppState {
         }
     }
 
+    #if LETTERS
     func setLetterAlerts(_ on: Bool) {
         settings.letterAlerts = on
         guard on else { return }
@@ -253,6 +267,7 @@ final class AppState {
             }
         }
     }
+    #endif
 
     private func rescheduleReminder() {
         guard !loading, store != nil else { return }

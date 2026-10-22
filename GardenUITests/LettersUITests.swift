@@ -1,3 +1,4 @@
+#if LETTERS // Letters are archived for now: see README, "Bringing letters back".
 import XCTest
 
 final class LettersUITests: XCTestCase {
@@ -39,3 +40,4 @@ final class LettersUITests: XCTestCase {
             .firstMatch.waitForExistence(timeout: 5))
     }
 }
+#endif

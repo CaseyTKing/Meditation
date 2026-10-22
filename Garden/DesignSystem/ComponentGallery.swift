@@ -27,7 +27,7 @@ struct ComponentGallery: View {
                 }
                 ListRow(icon: .mail, iconBg: Season.autumn.palette.sky, circular: true,
                         title: "A new letter is waiting", subtitle: "Check the mailbox")
-                ToggleRow(title: "Gentle reminders", subtitle: "A nudge to breathe, and a ping when a letter arrives",
+                ToggleRow(title: "Gentle reminders", subtitle: "A soft nudge to breathe each evening",
                           isOn: $toggle)
                 GroupedCard {
                     ToggleRow(title: "Spatial audio", subtitle: "Best with headphones", isOn: $toggle, standalone: false)

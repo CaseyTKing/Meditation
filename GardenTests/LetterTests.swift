@@ -1,3 +1,4 @@
+#if LETTERS // Letters are archived for now: see README, "Bringing letters back".
 import Foundation
 import UIKit
 import Testing
@@ -126,3 +127,4 @@ struct SimulatedPartnerTests {
         #expect(reloaded.letters[0].deliveredAt != nil)
     }
 }
+#endif

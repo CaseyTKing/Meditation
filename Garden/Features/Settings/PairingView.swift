@@ -1,3 +1,4 @@
+#if LETTERS // Letters are archived for now: see README, "Bringing letters back".
 @preconcurrency import CloudKit
 import SwiftUI
 
@@ -99,3 +100,4 @@ struct CloudSharingView: UIViewControllerRepresentable {
 
     func updateUIViewController(_ controller: UICloudSharingController, context: Context) {}
 }
+#endif

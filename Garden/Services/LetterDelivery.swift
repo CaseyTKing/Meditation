@@ -1,3 +1,4 @@
+#if LETTERS // Letters are archived for now: see README, "Bringing letters back".
 import Foundation
 
 /// When a letter is revealed (§7.6). The writer only stores the rule; the listener's
@@ -34,3 +35,4 @@ enum LetterDelivery {
         return at <= now
     }
 }
+#endif

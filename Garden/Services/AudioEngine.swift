@@ -304,7 +304,7 @@ final class AudioEngine {
     func updateNowPlaying(title: String, artwork: UIImage?, elapsed: TimeInterval, duration: TimeInterval) {
         var info: [String: Any] = [
             MPMediaItemPropertyTitle: title,
-            MPMediaItemPropertyArtist: "Garden",
+            MPMediaItemPropertyArtist: "RimySpace",
             MPMediaItemPropertyPlaybackDuration: duration,
             MPNowPlayingInfoPropertyElapsedPlaybackTime: elapsed,
             MPNowPlayingInfoPropertyPlaybackRate: isPlaying ? 1.0 : 0.0,

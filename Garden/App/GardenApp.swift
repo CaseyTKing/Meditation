@@ -47,7 +47,9 @@ struct GardenApp: App {
             guard phase == .active else { return }
             AppDelegate.app = app
             app.seasons.start()
+            #if LETTERS
             Task { await app.letterService.refresh() }
+            #endif
         }
     }
 }
@@ -83,9 +85,11 @@ enum DebugScreen {
         case "sounds": state.path = [.sounds(pickerMode: false)]
         case "mixer": state.path = [.mixer(nil)]
         case "decorate": state.path = [.decorate]
+        #if LETTERS
         case "mailbox": state.path = [.mailbox]
         case "letter": state.openLetter = state.letters.first
         case "send": state.path = [.sendLetter]
+        #endif
         case "settings": state.path = [.settings]
         case "companion": state.path = [.companion]
         default: return nil

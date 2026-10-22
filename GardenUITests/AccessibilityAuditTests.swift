@@ -9,9 +9,12 @@ final class AccessibilityAuditTests: XCTestCase {
         let only = ProcessInfo.processInfo.environment["AUDIT_ONLY"]?.split(separator: ",").map(String.init)
         var screens: [(String, [String])] = [
             ("garden", []), ("garden", ["-season", "winter", "-species", "dog"]), ("welcome", []), ("picker", []),
-            ("player", []), ("complete", []), ("sounds", []), ("mixer", []), ("decorate", []), ("mailbox", []),
-            ("mailbox", ["-empty"]), ("letter", []), ("send", []), ("settings", []), ("companion", []),
+            ("player", []), ("complete", []), ("sounds", []), ("mixer", []), ("decorate", []), ("settings", []),
+            ("companion", []),
         ]
+        #if LETTERS
+        screens += [("mailbox", []), ("mailbox", ["-empty"]), ("letter", []), ("send", [])]
+        #endif
         if let only { screens = screens.filter { only.contains($0.0) } }
         for (screen, extra) in screens {
             let app = XCUIApplication()

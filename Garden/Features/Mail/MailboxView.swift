@@ -1,3 +1,4 @@
+#if LETTERS // Letters are archived for now: see README, "Bringing letters back".
 import SwiftUI
 
 struct MailboxView: View {
@@ -69,3 +70,4 @@ struct MailboxView: View {
         .padding(.vertical, 40)
     }
 }
+#endif

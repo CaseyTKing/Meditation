@@ -1,3 +1,4 @@
+#if LETTERS // Letters are archived for now: see README, "Bringing letters back".
 import Foundation
 
 /// Sends, receives and reveals letters (§7.6). In Simulate-partner mode both people
@@ -221,3 +222,4 @@ enum Outbox {
         UserDefaults.standard.set(ids.filter { $0 != id }.map(\.uuidString), forKey: key)
     }
 }
+#endif

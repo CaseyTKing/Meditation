@@ -1,3 +1,4 @@
+#if LETTERS // Letters are archived for now: see README, "Bringing letters back".
 import SwiftUI
 
 struct LetterView: View {
@@ -65,3 +66,4 @@ struct LetterView: View {
 
     private var isHearted: Bool { hearted || letter.heartedAt != nil }
 }
+#endif

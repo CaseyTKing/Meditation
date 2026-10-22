@@ -36,7 +36,7 @@ enum NotificationService {
         let lines = reminderLines(name: companionName.isEmpty ? "Your companion" : companionName)
         for weekday in 1...7 {
             let content = UNMutableNotificationContent()
-            content.title = "Garden"
+            content.title = "RimySpace"
             content.body = lines[(weekday - 1) % lines.count]
             content.sound = .default
             var date = DateComponents()
@@ -55,10 +55,11 @@ enum NotificationService {
         center.removePendingNotificationRequests(withIdentifiers: ids)
     }
 
+    #if LETTERS
     /// "A letter is waiting in the garden 💌", now or at a set time.
     static func scheduleLetterArrival(id: UUID, at date: Date?) async {
         let content = UNMutableNotificationContent()
-        content.title = "Garden"
+        content.title = "RimySpace"
         content.body = "A letter is waiting in the garden 💌"
         content.sound = .default
         let trigger: UNNotificationTrigger? = date.flatMap { d in
@@ -83,4 +84,5 @@ enum NotificationService {
         try? await UNUserNotificationCenter.current().add(
             UNNotificationRequest(identifier: "heart.\(UUID().uuidString)", content: content, trigger: nil))
     }
+    #endif
 }

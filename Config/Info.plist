@@ -21,11 +21,6 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
-		<string>remote-notification</string>
 	</array>
-	<key>CKSharingSupported</key>
-	<true/>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Choose a photo to tuck inside your letter.</string>
 </dict>
 </plist>

@@ -45,7 +45,7 @@ struct WelcomeView: View {
                         .submitLabel(.done)
                 }
 
-                ToggleRow(title: "Gentle reminders", subtitle: "A nudge to breathe, and a ping when a letter arrives",
+                ToggleRow(title: "Gentle reminders", subtitle: "A soft nudge to breathe each evening",
                           isOn: $reminders)
 
                 Spacer(minLength: 0)

@@ -1,21 +1,25 @@
 # Progress
 
-What's been done on Garden, newest first, and what's next.
+What's been done on RimySpace (the Garden project), newest first, and what's next.
 Update this file whenever work is committed (see `CLAUDE.md`).
 
 ## Next steps
 
-- [ ] Join the paid Apple Developer Program (needed for iCloud, push and installing on her phone)
-- [ ] Signing: set the Team and change the bundle ID from `app.garden.meditation` (app, tests, UI tests)
-- [ ] Create the iCloud container and update `CloudLetters.containerID` to match
+- [ ] Build and run all tests in Xcode with `LETTERS` off
+- [ ] Polish pass (design match, motion, haptics, audio, accessibility, performance)
+- [ ] Install on both iPhones with the Personal Team (README §1–2)
+- [ ] On a real phone: audio keeps playing while locked, lock-screen controls, haptics, the 7-day refresh
 - [ ] Add the 9 real soundscape loops to `Garden/Resources/Audio/` (only placeholders now)
-- [ ] Test on your own iPhone, then turn off **Simulate partner** and pair both phones
-- [ ] Deploy the CloudKit schema in the CloudKit Console
-- [ ] Install on her iPhone (TestFlight or direct install)
-- [ ] Decide on the final app name ("Garden" is a placeholder)
 - [ ] Optional: design the Companion screen in Figma (it was built from the spec)
 
 ## Done
+
+### 2026-10-22 — Free install, letters archived
+- Letters, pairing, hearts, Mailbox, Open letter, Write, Sent and Simulate partner are behind the `LETTERS` compilation condition (off); nothing imports CloudKit with it off; stored letters are kept
+- `Config/Garden.entitlements` is empty; the old one is `Config/GardenLetters.entitlements`; `Info.plist` no longer has `remote-notification`, `CKSharingSupported` or the photo-library text
+- Garden: no letter row, mailbox is scenery. Settings: no letter alerts or pairing. Complete: no letter reveal. Welcome and About copy no longer mention letters or iCloud
+- App name **RimySpace** (home screen, notifications, lock screen); bundle ID `com.caseyking.garden`
+- README rewritten for a free Apple ID: signing, installing, the 7-day refresh, bringing letters back
 
 ### 2026-10-22 — Backup
 - Private GitHub repo `CaseyTKing/Meditation` created with the full history

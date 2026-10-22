@@ -25,6 +25,7 @@ struct GardenView: View {
         return VStack(spacing: 16) {
             header
             scene(season, height: sceneHeight)
+            #if LETTERS
             if app.hasUnreadLetter {
                 Button { app.path.append(.mailbox) } label: {
                     ListRow(icon: .mail, iconBg: season.palette.sky, circular: true,
@@ -34,6 +35,7 @@ struct GardenView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
+            #endif
             PrimaryButton(title: "Meditate", icon: .lotus, tint: season.palette.accent) {
                 app.path.append(.picker)
             }
@@ -80,7 +82,9 @@ struct GardenView: View {
                     let t = SVGRenderer.transform(viewBox: GardenLayout.home.viewBox, contentMode: .fill,
                                                   size: proxy.size)
                     let pet = GardenLayout.home.companionRect.applying(t)
+                    #if LETTERS
                     let mailbox = GardenLayout.home.mailboxRect.applying(t)
+                    #endif
                     Color.clear
                         .frame(width: pet.width, height: pet.height)
                         .contentShape(Rectangle())
@@ -90,6 +94,7 @@ struct GardenView: View {
                         .accessibilityLabel("Pet \(app.companion.name)")
                         .accessibilityAddTraits(.isButton)
                         .accessibilityAction { wake() }
+                    #if LETTERS
                     // The writer's hidden entry: hold the mailbox for 1.5 s.
                     Color.clear
                         .frame(width: mailbox.width, height: mailbox.height)
@@ -103,6 +108,7 @@ struct GardenView: View {
                         .accessibilityLabel("Mailbox")
                         .accessibilityAddTraits(.isButton)
                         .accessibilityAction { app.path.append(.mailbox) }
+                    #endif
                 }
             }
     }

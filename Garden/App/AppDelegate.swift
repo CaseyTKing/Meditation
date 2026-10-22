@@ -1,18 +1,23 @@
+#if LETTERS
 @preconcurrency import CloudKit
+#endif
 import UIKit
 import UserNotifications
 
-/// Remote notifications (CloudKit subscriptions), foreground banners and share acceptance.
+/// Foreground banners for reminders. With `LETTERS` on, also CloudKit pushes and share acceptance.
 final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     @MainActor static weak var app: AppState?
 
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         UNUserNotificationCenter.current().delegate = self
+        #if LETTERS
         application.registerForRemoteNotifications()
+        #endif
         return true
     }
 
+    #if LETTERS
     /// A CloudKit push: new letters (listener) or a heart (writer).
     func application(_ application: UIApplication,
                      didReceiveRemoteNotification userInfo: [AnyHashable: Any]) async -> UIBackgroundFetchResult {
@@ -26,14 +31,16 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         config.delegateClass = SceneDelegate.self
         return config
     }
+    #endif
 
-    /// Show letter and reminder banners while the app is open too.
+    /// Show banners while the app is open too.
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter,
                                             willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
         [.banner, .sound]
     }
 }
 
+#if LETTERS
 final class SceneDelegate: NSObject, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         if let metadata = connectionOptions.cloudKitShareMetadata { accept(metadata) }
@@ -61,3 +68,4 @@ final class SceneDelegate: NSObject, UIWindowSceneDelegate {
         }
     }
 }
+#endif

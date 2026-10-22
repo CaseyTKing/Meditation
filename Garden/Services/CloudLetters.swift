@@ -1,3 +1,4 @@
+#if LETTERS // Letters are archived for now: see README, "Bringing letters back".
 @preconcurrency import CloudKit
 import UIKit
 
@@ -200,3 +201,4 @@ enum ImageScaler {
         return resized.jpegData(compressionQuality: 0.85)
     }
 }
+#endif

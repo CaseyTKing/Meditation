@@ -39,6 +39,7 @@ struct RootView: View {
                 .environment(\.season, app.season)
             }
         }
+        #if LETTERS
         .sheet(item: $app.openLetter, onDismiss: markOpenedRead) { letter in
             LetterView(letter: letter) {
                 app.letterService.sendHeart(letter.id)
@@ -47,8 +48,11 @@ struct RootView: View {
             }
             .environment(\.season, app.season)
         }
+        #endif
         .overlay(alignment: .top) { toast }
+        #if LETTERS
         .onChange(of: app.openLetter?.id) { _, id in if let id { lastOpened = id } }
+        #endif
     }
 
     @ViewBuilder
@@ -58,27 +62,32 @@ struct RootView: View {
         case .sounds(let pickerMode): SoundsView(pickerMode: pickerMode)
         case .mixer(let id): MixerView(editing: id)
         case .decorate: DecorateView()
+        #if LETTERS
         case .mailbox: MailboxView()
         case .sendLetter: SendLetterView { try await app.letterService.send($0) }
         case .sentLetters: SentLettersView()
+        case .pairing: PairingView()
+        #endif
         case .settings: SettingsView()
         case .companion: CompanionScreen()
-        case .pairing: PairingView()
         case .about: AboutView()
         }
     }
 
+    #if LETTERS
     @State private var lastOpened: UUID?
 
     /// Closing the letter, however it's closed, marks it read.
     private func markOpenedRead() {
         if let id = lastOpened { app.letterService.markRead(id) }
     }
+    #endif
 
     private func finish(_ model: PlayerModel) {
         model.stop()
         app.activeSession = nil
         app.completedSession = app.recordSession(model.config, completedSeconds: Int(model.elapsed))
+        #if LETTERS
         // "After her next session" letters arrive now.
         if app.completedSession != nil, !app.letterService.sessionCompleted().isEmpty {
             Task {
@@ -86,6 +95,7 @@ struct RootView: View {
                 app.show("A letter just arrived in the mailbox 💌")
             }
         }
+        #endif
     }
 
     @ViewBuilder private var toast: some View {

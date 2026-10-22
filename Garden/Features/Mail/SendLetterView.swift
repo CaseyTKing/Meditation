@@ -1,3 +1,4 @@
+#if LETTERS // Letters are archived for now: see README, "Bringing letters back".
 import SwiftUI
 import PhotosUI
 
@@ -188,3 +189,4 @@ struct SentLettersView: View {
         }
     }
 }
+#endif
