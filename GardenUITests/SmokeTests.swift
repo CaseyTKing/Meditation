@@ -64,7 +64,7 @@ final class SmokeTests: XCTestCase {
 
     @MainActor
     private func snap(_ app: XCUIApplication, _ name: String) {
-        try? app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "/Users/casey/Developer/Garden/shots/\(name).png"))
+        try? app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "/Users/casey/Documents/AI_Brain/Meditation/code/shots/\(name).png"))
     }
 
     @MainActor
