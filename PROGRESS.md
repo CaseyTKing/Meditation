@@ -14,6 +14,10 @@ Update this file whenever work is committed (see `CLAUDE.md`).
 
 ## Done
 
+### 2026-10-23 — Moved into the vault
+- Project now lives in `~/Documents/AI_Brain/Meditation/code` (was `~/Developer/Garden`); scripts and the smoke test point there
+- Accessibility audit retries a cold-simulator timeout once and ignores the breath prompt mid-fade
+
 ### 2026-10-22 — Free install, letters archived
 - Letters, pairing, hearts, Mailbox, Open letter, Write, Sent and Simulate partner are behind the `LETTERS` compilation condition (off); nothing imports CloudKit with it off; stored letters are kept
 - `Config/Garden.entitlements` is empty; the old one is `Config/GardenLetters.entitlements`; `Info.plist` no longer has `remote-notification`, `CKSharingSupported` or the photo-library text
